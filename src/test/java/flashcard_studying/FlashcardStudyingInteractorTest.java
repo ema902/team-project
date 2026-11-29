@@ -75,7 +75,7 @@ public class FlashcardStudyingInteractorTest {
         interactor.execute(inputData);
         assertNull(interactor.getCurrentDeck());
         assertNotNull(recorder.failure);
-        assertEquals(recorder.failure, "You need to input a deck title");
+        assertEquals(recorder.failure, "You need to input a title and press Start");
 
     }
 
@@ -90,7 +90,7 @@ public class FlashcardStudyingInteractorTest {
         interactor.execute(inputData);
         assertNull(interactor.getCurrentDeck());
         assertNotNull(recorder.failure);
-        assertEquals(recorder.failure, "You need to input a deck title");
+        assertEquals(recorder.failure, "You need to input a title and press Start");
 
     }
     // test for failure when you press start, input a deck title and it's not in the DAO
@@ -118,9 +118,12 @@ public class FlashcardStudyingInteractorTest {
         // should return a valid question (not an answer)
         assertNotNull(recorder.success);
         assertTrue(inTestQuestions2(recorder.success.getText()));
-        // should assign a currentDeck to interactor
-        assertEquals(interactor.getCurrentDeck().getTitle(), "deck2");
-        assertTrue(interactor.getCurrentDeck().getStudying());
+        // check that interactor has a true deck and it matches the one from dao
+        assertEquals("deck2", interactor.getCurrentDeck().getTrueDeck().getTitle());
+        // check that the proxyDeck successfully assigned the ArrayList<Card>
+        assertNotNull(interactor.getCurrentDeck().getFlashcardDeck());
+        // check that that ArrayList<Card> is not empty
+        assertFalse(interactor.getCurrentDeck().getFlashcardDeck().isEmpty());
 
     }
 
@@ -181,6 +184,8 @@ public class FlashcardStudyingInteractorTest {
         FlashcardStudyingInputData inputData5 = new FlashcardStudyingInputData("Knew it");
         interactor.execute(inputData5);
         assertEquals(recorder.failure, "All done!");
+        // interactor's current deck should be null
+        assertNull(interactor.getCurrentDeck());
     }
 
     private boolean inTestQuestions2(String question) {

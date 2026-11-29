@@ -23,7 +23,7 @@ public class FlashcardStudyingInteractor implements FlashcardStudyingInputBounda
         if (inputData.getButtonClicked().equals("Start")) {
             // check if user didn't input a new deck
             if (inputData.getDeckTitle() == null) {
-                presenter.prepareFailView("You need to title and press Start");
+                presenter.prepareFailView("You need to input a title and press Start");
                 return;
             } else {
                 // check if in dao
@@ -36,7 +36,7 @@ public class FlashcardStudyingInteractor implements FlashcardStudyingInputBounda
                 }
             }
         } else if (currentDeck == null) {
-            presenter.prepareFailView("You need to input a deck title");
+            presenter.prepareFailView("You need to input a title and press Start");
             return;
             // current deck is not null
         } else if (inputData.getButtonClicked().equals("Flip")) {
