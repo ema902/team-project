@@ -3,7 +3,9 @@ import use_case.flashcard_studying.FlashcardStudyingOutputBoundary;
 import use_case.flashcard_studying.FlashcardStudyingOutputData;
 
 
-
+/**
+ * Presenter for the FlashcardStudying Use Case.
+ */
 public class FlashcardStudyingPresenter implements FlashcardStudyingOutputBoundary {
 
     private final FlashcardStudyingViewModel viewModel;

@@ -26,7 +26,7 @@ public class FlashcardStudyingInteractor implements FlashcardStudyingInputBounda
     }
 
     /**
-     * Executes the Cancel Timer Use Case.
+     * Executes the Flashcard Studying Use Case.
      */
     public void execute(FlashcardStudyingInputData inputData) {
         if (inputData.getButtonClicked().equals("Start")) {
@@ -35,15 +35,17 @@ public class FlashcardStudyingInteractor implements FlashcardStudyingInputBounda
                 presenter.prepareFailView("You need to input a title and press Start");
                 return;
             } else {
-                // check if in dao
+                // check if that deck is in dao
                 try {
                     Deck deck = dao.loadDeck(inputData.getDeckTitle());
                     currentDeck = new ProxyDeck(deck);
                 } catch (IllegalStateException e) {
+                    // otherwise, the title is invalid
                     presenter.prepareFailView("Invalid deck title");
                     return;
                 }
             }
+            // user pressed a button besides start, but the currentDeck is null
         } else if (currentDeck == null) {
             presenter.prepareFailView("You need to input a title and press Start");
             return;
@@ -64,7 +66,7 @@ public class FlashcardStudyingInteractor implements FlashcardStudyingInputBounda
             currentDeck = null;
             presenter.prepareFailView("All done!");
         } else {
-            // make sure the new card displays the question first
+            // make sure the new card displays the question facing up
             currentCard.setQuestionFacingUp();
             presenter.prepareSuccessView(new FlashcardStudyingOutputData(currentCard.getText()));
         }
