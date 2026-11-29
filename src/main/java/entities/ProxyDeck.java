@@ -58,4 +58,12 @@ public class ProxyDeck implements DeckInterface {
     public Card getCurrentCard() {
         return currentCard;
     }
+
+    public Deck getTrueDeck() {
+        return deck;
+    }
+
+    public ArrayList<Card> getFlashcardDeck() {
+        return flashcardDeck;
+    }
 }

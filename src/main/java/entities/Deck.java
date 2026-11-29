@@ -20,9 +20,19 @@ public class Deck implements DeckInterface {
            return flashcardDeck.get(0);
        }
     }
+
+    public Card getCurrentCard() {
+        return null;
+    }
     public void addCard(Card card){
         flashcardDeck.add(card);
 
+    }
+
+    public void removeCurrentCard() {
+        if (!flashcardDeck.isEmpty()) {
+            flashcardDeck.remove(0);
+        }
     }
 
     public String getTitle(){return this.title;}

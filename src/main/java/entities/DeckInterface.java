@@ -7,4 +7,8 @@ public interface DeckInterface {
 
     Card getCard();
 
+    Card getCurrentCard();
+
+    void removeCurrentCard();
+
 }

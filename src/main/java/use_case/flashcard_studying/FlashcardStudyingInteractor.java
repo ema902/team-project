@@ -2,20 +2,21 @@ package use_case.flashcard_studying;
 import data_access.FlashcardDataAccessInterface;
 import entities.Deck;
 import entities.Card;
+import entities.DeckInterface;
 import entities.ProxyDeck;
 
 public class FlashcardStudyingInteractor implements FlashcardStudyingInputBoundary {
 
     private final FlashcardStudyingOutputBoundary presenter;
     private final FlashcardDataAccessInterface dao;
-    private ProxyDeck currentDeck;
+    private DeckInterface currentDeck;
 
     public FlashcardStudyingInteractor(FlashcardStudyingOutputBoundary presenter, FlashcardDataAccessInterface dao) {
         this.presenter = presenter;
         this.dao = dao;
     }
 
-    public ProxyDeck getCurrentDeck() {
+    public DeckInterface getCurrentDeck() {
         return currentDeck;
     }
 

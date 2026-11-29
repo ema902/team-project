@@ -17,6 +17,9 @@ public class ProxyDeckTest {
     private final String[] testAnswers = {"123", "456", "789"};
     ArrayList<Card> exampleList = new ArrayList<>();
 
+    /**
+     * Test whether the currentCard is null immediately after initialization
+     */
     @Test
     public void testCurrentCardNull() {
         for (int i = 0; i<3; i++) {
@@ -27,7 +30,10 @@ public class ProxyDeckTest {
         assertNull(p.getCurrentCard());
     }
 
-    // tests whether getCard returns a card from the deck
+    /**
+     *   Test whether getCard returns a valid card from the deck
+     */
+
     @Test
     public void testGetCard() {
         for (int i = 0; i<3; i++) {
@@ -39,8 +45,10 @@ public class ProxyDeckTest {
         assertTrue(exampleList.contains(c));
     }
 
-    // tests whether getCard doesn't return the same card twice in a row
-    // repeats 15 times to check randomness
+    /**
+     * Tests whether getCard doesn't return the same card twice in a row
+     * Repeat 15 times to check randomness
+     */
     @Test
     public void testGetCardRepeat() {
         for (int i = 0; i<3; i++) {
@@ -53,8 +61,10 @@ public class ProxyDeckTest {
         assertNotEquals(c1.getQuestion(), c2.getQuestion());
     }
 
-    // tests whether getCard continuously updates currentCard
-    // and returns null when the deck has been exhausted
+    /**
+     * Tests whether getCard continuously updates currentCard
+     * and returns null when deck has been exhausted
+     */
     @Test
     public void testGetCardIterateUntilEmpty() {
         for (int i = 0; i<3; i++) {

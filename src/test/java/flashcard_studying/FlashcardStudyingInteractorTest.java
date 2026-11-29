@@ -1,4 +1,5 @@
 package flashcard_studying;
+import entities.ProxyDeck;
 import use_case.flashcard_studying.FlashcardStudyingInteractor;
 import use_case.flashcard_studying.FlashcardStudyingInputBoundary;
 import use_case.flashcard_studying.FlashcardStudyingOutputBoundary;
@@ -64,7 +65,9 @@ public class FlashcardStudyingInteractorTest {
         }
 
     }
-    // test for failure on buttons other than start when user does not input a deck and there is no currentDeck
+    /**
+     * Test for failure on buttons other than start when user does not input a deck and there is no currentDeck
+     */
     @Test
     public void wrongButtonNoDeckTest() {
         FlashcardStudyingInputData inputData = new FlashcardStudyingInputData("Flip");
@@ -79,7 +82,9 @@ public class FlashcardStudyingInteractorTest {
 
     }
 
-    // test for failure when user presses start button and doesn't enter a deck
+    /**
+     * Tests for failure when user presses start button and doesn't enter a deck
+     */
     @Test
     public void startButtonNoDeckTest() {
         FlashcardStudyingInputData inputData = new FlashcardStudyingInputData("Start");
@@ -93,7 +98,10 @@ public class FlashcardStudyingInteractorTest {
         assertEquals(recorder.failure, "You need to input a title and press Start");
 
     }
-    // test for failure when you press start, input a deck title and it's not in the DAO
+
+    /**
+     * Test for failure when you press start, input a deck title, and the title isn't in the DAO
+     */
     @Test
     public void notInDAO() {
         FlashcardStudyingInputData inputData = new FlashcardStudyingInputData("Start", "X");
@@ -106,7 +114,10 @@ public class FlashcardStudyingInteractorTest {
         assertEquals(recorder.failure, "Invalid deck title");
 
     }
-    // test that current deck is correctly assigned when deck title is valid
+
+    /**
+     * Tests that current deck is correctly assigned when deck title is valid
+     */
     @Test
     public void inDAO() {
         FlashcardStudyingInputData inputData = new FlashcardStudyingInputData("Start", "deck2");
@@ -119,16 +130,18 @@ public class FlashcardStudyingInteractorTest {
         assertNotNull(recorder.success);
         assertTrue(inTestQuestions2(recorder.success.getText()));
         // check that interactor has a true deck and it matches the one from dao
-        assertEquals("deck2", interactor.getCurrentDeck().getTrueDeck().getTitle());
+        ProxyDeck p = (ProxyDeck) interactor.getCurrentDeck();
+        assertEquals("deck2", p.getTrueDeck().getTitle());
         // check that the proxyDeck successfully assigned the ArrayList<Card>
-        assertNotNull(interactor.getCurrentDeck().getFlashcardDeck());
+        assertNotNull(p.getFlashcardDeck());
         // check that that ArrayList<Card> is not empty
-        assertFalse(interactor.getCurrentDeck().getFlashcardDeck().isEmpty());
+        assertFalse(p.getFlashcardDeck().isEmpty());
 
     }
-
-    // test that flip successfully flips to answer side
-    // but when you call on the card again, it shows the answer side first
+    /**
+     * Tests that flip successfully flips to answer side,
+     * but when you call on the card again, it shows the answer side first
+     */
     @Test
     public void flipAndShowQuestionTest() {
         FlashcardStudyingInputData inputData = new FlashcardStudyingInputData("Start", "deck2");
@@ -155,7 +168,9 @@ public class FlashcardStudyingInteractorTest {
 
     }
 
-    // test that "knew it" successfully reduces the size of the deck until 0
+    /**
+     * Test that "knew it" successfully reduces the size of the deck until size is zero
+     */
     @Test
     public void knewItUntilEmpty() {
         FlashcardStudyingInputData inputData = new FlashcardStudyingInputData("Start", "deck1");
@@ -187,7 +202,9 @@ public class FlashcardStudyingInteractorTest {
         // interactor's current deck should be null
         assertNull(interactor.getCurrentDeck());
     }
-
+    /**
+     * Checks whether the given String is in deck2's set of questions
+     */
     private boolean inTestQuestions2(String question) {
         ArrayList<String> example = new ArrayList<>();
         for (int i = 4; i < 6; i++) {
@@ -196,6 +213,9 @@ public class FlashcardStudyingInteractorTest {
         return example.contains(question);
     }
 
+    /**
+     * Checks whether the given String is in deck2's set of answers
+     */
     private boolean inTestAnswers2(String answer) {
         ArrayList<String> example = new ArrayList<>();
         for (int i = 4; i < 6; i++) {
