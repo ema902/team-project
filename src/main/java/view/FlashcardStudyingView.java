@@ -167,7 +167,6 @@ public class FlashcardStudyingView extends JPanel implements ActionListener, Fla
         title.setText(viewModel.getState().getTitle());
         displayText.setText(viewModel.getState().getText());
         errorMessage.setText(viewModel.getState().getError());
-        deckTitle.setText(viewModel.getState().getDeckTitle());
     }
 
     public void setController(FlashcardStudyingController controller) {
@@ -188,7 +187,7 @@ public class FlashcardStudyingView extends JPanel implements ActionListener, Fla
         FlashcardStudyingState currentState = viewModel.getState();
         currentState.setTitle("Time to review!");
         currentState.setError("");
-        stateChanged();
+        deckTitle.setText(viewModel.getState().getDeckTitle());
     }
 
 }
