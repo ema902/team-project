@@ -1,5 +1,7 @@
 package interface_adapters.flashcard_studying;
-
+/**
+ * The State information representing the FlashcardStudyingState
+ */
 public class FlashcardStudyingState {
     private String deckTitle = "";
     private String text = "";

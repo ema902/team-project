@@ -2,7 +2,9 @@ package entities;
 
 import java.util.ArrayList;
 import java.util.Random;
-
+/**
+ * An entity representing a Deck containing Cards.
+ */
 public class Deck implements DeckInterface {
     private ArrayList<Card> flashcardDeck;
     private Card currentCard;

@@ -5,6 +5,9 @@ import entities.Card;
 import entities.DeckInterface;
 import entities.ProxyDeck;
 
+/**
+ * The FlashcardStudyingInteractor
+ */
 public class FlashcardStudyingInteractor implements FlashcardStudyingInputBoundary {
 
     private final FlashcardStudyingOutputBoundary presenter;
@@ -15,11 +18,16 @@ public class FlashcardStudyingInteractor implements FlashcardStudyingInputBounda
         this.presenter = presenter;
         this.dao = dao;
     }
-
+    /**
+     * Returns the currentDeck for testing purposes.
+     */
     public DeckInterface getCurrentDeck() {
         return currentDeck;
     }
 
+    /**
+     * Executes the Cancel Timer Use Case.
+     */
     public void execute(FlashcardStudyingInputData inputData) {
         if (inputData.getButtonClicked().equals("Start")) {
             // check if user didn't input a new deck
