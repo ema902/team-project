@@ -4,13 +4,14 @@ import entities.Deck;
 import entities.Card;
 
 
+import entities.ProxyDeck;
 import org.junit.Test;
 
 import java.util.ArrayList;
 
 import static org.junit.Assert.*;
 
-public class DeckTest {
+public class ProxyDeckTest {
 
     private final String[] testQuestions = {"Abc", "def", "ghi"};
     private final String[] testAnswers = {"123", "456", "789"};
@@ -22,7 +23,8 @@ public class DeckTest {
             exampleList.add(new Card(testQuestions[i], testAnswers[i]));
         }
         Deck d = new Deck("title", exampleList);
-        assertNull(d.getCurrentCard());
+        ProxyDeck p = new ProxyDeck(d);
+        assertNull(p.getCurrentCard());
     }
 
     // tests whether getCard returns a card from the deck
@@ -32,7 +34,8 @@ public class DeckTest {
             exampleList.add(new Card(testQuestions[i], testAnswers[i]));
         }
         Deck d = new Deck("title", exampleList);
-        Card c = d.getCard();
+        ProxyDeck p = new ProxyDeck(d);
+        Card c = p.getCard();
         assertTrue(exampleList.contains(c));
     }
 
@@ -44,8 +47,9 @@ public class DeckTest {
             exampleList.add(new Card(testQuestions[i], testAnswers[i]));
         }
         Deck d = new Deck("title", exampleList);
-        Card c1 = d.getCard();
-        Card c2 = d.getCard();
+        ProxyDeck p = new ProxyDeck(d);
+        Card c1 = p.getCard();
+        Card c2 = p.getCard();
         assertNotEquals(c1.getQuestion(), c2.getQuestion());
     }
 
@@ -57,13 +61,14 @@ public class DeckTest {
             exampleList.add(new Card(testQuestions[i], testAnswers[i]));
         }
         Deck d = new Deck("title", exampleList);
+        ProxyDeck p = new ProxyDeck(d);
         for (int i = 0; i<3; i++) {
-            Card c = d.getCard();
-            assertEquals(c.getQuestion(), d.getCurrentCard().getQuestion());
-            d.removeCurrentCard();
+            Card c = p.getCard();
+            assertEquals(c.getQuestion(), p.getCurrentCard().getQuestion());
+            p.removeCurrentCard();
         }
 
-        assertNull(d.getCard());
+        assertNull(p.getCard());
     }
 
 }
