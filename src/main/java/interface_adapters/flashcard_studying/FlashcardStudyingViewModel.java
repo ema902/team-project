@@ -21,11 +21,17 @@ public class FlashcardStudyingViewModel {
     public void setState(FlashcardStudyingState state) {
         this.state = state;
     }
-
+    /**
+     * Registers a listener to be notified when the Navigation Bar View Model changes.
+     * @param listener the flashcardStudyingView
+     */
     public void addListener(FlashcardStudyingViewModelListener listener) {
         listeners.add(listener);
     }
 
+    /**
+     * Notifies all listeners that the state has changed.
+     */
     public void notifyStateChanged() {
         for (FlashcardStudyingViewModelListener listener : listeners) {
             listener.stateChanged();

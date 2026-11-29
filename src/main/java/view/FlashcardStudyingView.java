@@ -18,6 +18,9 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.IOException;
 
+/**
+ * The View for when the user is studying flashcards.
+ */
 public class FlashcardStudyingView extends JPanel implements ActionListener, FlashcardStudyingViewModelListener, ViewManagerModelListener {
 
     private final ViewManagerModel viewManagerModel;
@@ -47,32 +50,35 @@ public class FlashcardStudyingView extends JPanel implements ActionListener, Fla
     public FlashcardStudyingView(ViewManagerModel viewManagerModel, FlashcardStudyingViewModel viewModel, HomeViewModel homeViewModel){
         this.viewManagerModel = viewManagerModel;
         this.homeViewModel = homeViewModel;this.setLayout(null);
-
         this.viewModel = viewModel;
         this.viewModel.addListener(this);
         this.viewManagerModel.addListener(this);
 
+        // the timer which appears in all views
         TimerDisplayPanel timerPanel = new TimerDisplayPanel(homeViewModel);
         timerPanel.setBounds(300, 0, 225, 85);
         this.add(timerPanel);
 
-        try{
+        // the background image
+        try {
             backgroundImage = ImageIO.read(new java.io.File("src/images/flashcard_generator.png"));
         } catch (IOException e) {
             throw new RuntimeException("Cannot load image", e);
         }
-
+        // the title of the panel
         title = new JLabel("Time to review!");
         title.setBounds(10,10,500,35);
         title.setFont(FontManager.getWinkle(40f));
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
         this.add(title);
 
+        // a text field for the user to input the name of the deck
         deckTitle = new JTextField(20);
         deckTitle.setBounds(275,95,250,35);
         deckTitle.setFont(FontManager.getWinkle(40f));
         this.add(deckTitle);
 
+        //a label
         titleLabel = new JLabel("Deck name: ");
         titleLabel.setBounds(100,95,200,35);
         titleLabel.setFont(FontManager.getWinkle(40f));
@@ -110,7 +116,7 @@ public class FlashcardStudyingView extends JPanel implements ActionListener, Fla
         stillLearningButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
         stillLearningButton.addActionListener(this);
         this.add(stillLearningButton);
-
+        // where the text (question/answer) from the flashcard is displayed)
         displayText = new JLabel("");
         displayText.setHorizontalAlignment(SwingConstants.CENTER);
         displayText.setVerticalAlignment(SwingConstants.CENTER);
@@ -133,13 +139,10 @@ public class FlashcardStudyingView extends JPanel implements ActionListener, Fla
         errorMessage.setFont(FontManager.getWinkle(40f));
         this.add(errorMessage);
 
-
-
-
-
-
     }
-
+    /**
+     * React to a button click.
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == startButton) {
@@ -161,13 +164,14 @@ public class FlashcardStudyingView extends JPanel implements ActionListener, Fla
 
 
     }
-
+    /**
+     * Update certain fields in the view.
+     */
     @Override
     public void stateChanged() {
         title.setText(viewModel.getState().getTitle());
         displayText.setText(viewModel.getState().getText());
         errorMessage.setText(viewModel.getState().getError());
-        deckTitle.setText(viewModel.getState().getDeckTitle());
     }
 
     public void setController(FlashcardStudyingController controller) {
@@ -182,13 +186,15 @@ public class FlashcardStudyingView extends JPanel implements ActionListener, Fla
             g.drawImage(backgroundImage, 0, 0, getWidth(), getHeight(), this);
         }
     }
-
+    /**
+     * Update certain fields when the user switches to this view.
+     */
     @Override
     public void viewChanged() {
         FlashcardStudyingState currentState = viewModel.getState();
         currentState.setTitle("Time to review!");
         currentState.setError("");
-        stateChanged();
+        deckTitle.setText(viewModel.getState().getDeckTitle());
     }
 
 }

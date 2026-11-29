@@ -40,8 +40,6 @@ public class FlashcardGeneratorPresenter implements FlashcardGeneratorOutputBoun
     generatorState.setSuccess(true);
     FlashcardStudyingState studyingState = studyingViewModel.getState();
     studyingState.setDeckTitle(output.getTitle());
-    studyingViewModel.notifyStateChanged();
-    //TODO: Set actual deck for studyingViewModel here
     //Switches the screen to Studying View and notifies it changed. Then notify current view change
         NavigationBarState barState = navigationBarViewModel.getState();
         barState.setCurrentViewName(ViewNames.STUDY_FLASHCARDS);
