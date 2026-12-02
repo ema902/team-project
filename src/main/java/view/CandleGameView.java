@@ -1,53 +1,54 @@
 package view;
 
-
+import interface_adapters.candle_game.CandleGameController;
 import interface_adapters.candle_game.CandleGameViewModel;
 import interface_adapters.candle_game.CandleGameViewModelListener;
-import javax.swing.*;
-import interface_adapters.candle_game.CandleGameController;
 import interface_adapters.candle_game.EvaluateGuessController;
 import interface_adapters.home.HomeViewModel;
-
+import java.awt.*;
 import java.awt.event.*;
 import java.util.Arrays;
 import java.util.List;
+import javax.swing.*;
 
-import java.awt.*;
-
+/**
+ * The View for when the user first enters the game.
+ * Provides the game interface.
+ */
 public class CandleGameView extends JPanel implements ActionListener, CandleGameViewModelListener {
 
     // TODO add inspirational view modal
     // TODO make JLabel inspirational quote
-    private final HomeViewModel homeViewModel;
-    private final CandleGameViewModel candleGameViewModel;
-    private EvaluateGuessController evaluateGuessController;
-    private CandleGameController candleGameController;
-    private final JLabel[][] attempts;
-    private final JLabel attemptsRemaining;
-    private final JLabel background;
-    private final JLabel[] candleFlames;
-    private final JLabel message;
-    private final JTextField[] numberBoxes;
-    private final ImageIcon brightCandle = new ImageIcon("src/images/ORANGE_FLAME.png");
-    private final ImageIcon dimCandle = new ImageIcon("src/images/RED_FLAME.png");
-    private final ImageIcon winMessage = new ImageIcon("src/images/WIN_MESSAGE.PNG");
-    private final ImageIcon lossMessage = new ImageIcon("src/images/END_MESSAGE.PNG");
-    private final JButton quitButton;
-    private final JButton instructionsButton;
-    private final JButton submitButton;
+  private final HomeViewModel homeViewModel;
+  private final CandleGameViewModel candleGameViewModel;
+  private EvaluateGuessController evaluateGuessController;
+  private CandleGameController candleGameController;
+  private final JLabel[][] attempts;
+  private final JLabel attemptsRemaining;
+  private final JLabel background;
+  private final JLabel[] candleFlames;
+  private final JLabel message;
+  private final JTextField[] numberBoxes;
+  private final ImageIcon brightCandle = new ImageIcon("src/images/ORANGE_FLAME.png");
+  private final ImageIcon dimCandle = new ImageIcon("src/images/RED_FLAME.png");
+  private final ImageIcon winMessage = new ImageIcon("src/images/WIN_MESSAGE.PNG");
+  private final ImageIcon lossMessage = new ImageIcon("src/images/END_MESSAGE.PNG");
+  private final JButton quitButton;
+  private final JButton instructionsButton;
+  private final JButton submitButton;
 
     //TODO constructor takes inspirational quote as well
     //TODO and declare it
 
     /**
-     * Constructs the Candle Game View
+     * Constructs the Candle Game View.
      * Initializes all it's components, and connects the View to the Controller
      */
-    public CandleGameView(CandleGameViewModel candleGameViewModel, HomeViewModel homeViewModel) {
-        this.homeViewModel = homeViewModel;
-        this.candleGameViewModel = candleGameViewModel;
-        this.candleGameViewModel.addListener(this);
-        this.setLayout(null);
+  public CandleGameView(CandleGameViewModel candleGameViewModel, HomeViewModel homeViewModel) {
+    this.homeViewModel = homeViewModel;
+    this.candleGameViewModel = candleGameViewModel;
+    this.candleGameViewModel.addListener(this);
+    this.setLayout(null);
 
         //Attempts Remaining Tracker
         attemptsRemaining = new JLabel("10");
@@ -365,4 +366,3 @@ public class CandleGameView extends JPanel implements ActionListener, CandleGame
         this.candleGameController = candleGameController;
     }
 }
-
