@@ -1,6 +1,12 @@
 package view;
 
 import interface_adapters.candle_game.CandleGameController;
+
+import entities.InspirationalQuote;
+import interface_adapters.InspirationalQuote.InspirationalQuoteController;
+import interface_adapters.InspirationalQuote.InspirationalQuoteViewModel;
+
+import interface_adapters.InspirationalQuote.InspirationalQuoteViewModelListener;
 import interface_adapters.candle_game.CandleGameViewModel;
 import interface_adapters.candle_game.CandleGameViewModelListener;
 import interface_adapters.candle_game.EvaluateGuessController;
@@ -316,6 +322,27 @@ public class CandleGameView extends JPanel
           }
         }
       });
+
+        // Inspirational Quote
+        inspirationalQuote = new JLabel("", JLabel.CENTER);
+        inspirationalQuote.setBounds(40, 460, 720, 40);
+        inspirationalQuote.setFont(FontManager.getWinkle(20f));
+        inspirationalQuote.setForeground(Color.decode("#362514"));
+        inspirationalQuote.setVisible(false);
+        this.add(inspirationalQuote);
+        this.setComponentZOrder(inspirationalQuote, 0);
+        this.setComponentZOrder(background, this.getComponentCount() - 1);
+
+        inspQuoteAuthor = new JLabel("", JLabel.CENTER);
+        inspQuoteAuthor.setBounds(40, 480, 720, 30);
+        inspQuoteAuthor.setFont(FontManager.getWinkle(20f));
+        inspQuoteAuthor.setForeground(Color.decode("#362514"));
+        inspQuoteAuthor.setVisible(false);
+        this.add(inspQuoteAuthor);
+        this.setComponentZOrder(inspirationalQuote, 0);
+        this.setComponentZOrder(background, this.getComponentCount() - 1);
+
+
     }
 
     // Candle Flames
@@ -541,6 +568,38 @@ public class CandleGameView extends JPanel
     //reset
     if (candleGameViewModel.getPastGuesses().isEmpty()) {
       candlegamereset();
+
+    @Override
+    public void inspirationalQuoteStateChanged() {
+        String quote = inspirationalQuoteViewModel.getQuote();
+        String author = inspirationalQuoteViewModel.getAuthor();
+        System.out.println("******");
+
+        if(quote == null || quote.isEmpty()){
+            return;
+        }
+
+        inspirationalQuote.setText(quote);
+        inspQuoteAuthor.setText("- " + author);
+
+        inspirationalQuote.setVisible(true);
+        inspQuoteAuthor.setVisible(true);
+
+        this.revalidate();
+        this.repaint();
+
+    }
+
+    private void updateCandles(List<String> feedback) {
+        for (int i = 0; i < feedback.size(); i++) {
+            if (feedback.get(i).equals("BRIGHT")) {
+                candleFlames[i].setIcon(brightCandle);
+            } else if (feedback.get(i).equals("DIM")) {
+                candleFlames[i].setIcon(dimCandle);
+            } else {
+                candleFlames[i].setIcon(null);
+            }
+        }
     }
     updateCandles(candleGameViewModel.getCandleFeedback());
     attemptsRemaining.setText(
@@ -624,4 +683,10 @@ public class CandleGameView extends JPanel
       final CandleGameController candleGameController) {
     this.candleGameController = candleGameController;
   }
+
+
+    public void setInspirationalQuoteController(InspirationalQuoteController inspirationalQuoteController) {
+        this.inspirationalQuoteController = inspirationalQuoteController;
+    }
+
 }
