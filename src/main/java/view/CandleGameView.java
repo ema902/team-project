@@ -1,16 +1,14 @@
 package view;
 
 import interface_adapters.candle_game.CandleGameController;
-
-import entities.InspirationalQuote;
-import interface_adapters.InspirationalQuote.InspirationalQuoteController;
-import interface_adapters.InspirationalQuote.InspirationalQuoteViewModel;
-
-import interface_adapters.InspirationalQuote.InspirationalQuoteViewModelListener;
 import interface_adapters.candle_game.CandleGameViewModel;
 import interface_adapters.candle_game.CandleGameViewModelListener;
 import interface_adapters.candle_game.EvaluateGuessController;
 import interface_adapters.home.HomeViewModel;
+import interface_adapters.InspirationalQuote.InspirationalQuoteController;
+import interface_adapters.InspirationalQuote.InspirationalQuoteViewModel;
+import interface_adapters.InspirationalQuote.InspirationalQuoteViewModelListener;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
@@ -38,7 +36,7 @@ import javax.swing.WindowConstants;
  * Provides the game interface.
  */
 public class CandleGameView extends JPanel
-    implements ActionListener, CandleGameViewModelListener {
+    implements ActionListener, CandleGameViewModelListener, InspirationalQuoteViewModelListener {
 
   //Constants
   private static final int ATTEMPTS_REMAIN_X = 75;
@@ -140,7 +138,10 @@ public class CandleGameView extends JPanel
    * The View Model for the Home page.
    */
   private final HomeViewModel homeViewModel;
-
+  /**
+   * The View Model for the Home page.
+   */
+  private final InspirationalQuoteViewModel inspirationalQuoteViewModel;
   /**
    * The View Model for the Game page.
    */
@@ -153,6 +154,10 @@ public class CandleGameView extends JPanel
    * The Controller for the Candle Game logic use case.
    */
   private CandleGameController candleGameController;
+  /**
+   * The Controller for the Inspiration Quote.
+   */
+  private InspirationalQuoteController inspirationalQuoteController;
   /**
    * A 2D array of labels displaying the user's past attempts.
    */
@@ -173,6 +178,14 @@ public class CandleGameView extends JPanel
    * The label displaying the final game message.
    */
   private final JLabel message;
+  /**
+   * The label displaying the inspiration quote.
+   */
+  private final JLabel inspirationalQuote;
+  /**
+   * The label displaying the inspiration quote author.
+   */
+  private final JLabel inspQuoteAuthor;
   /**
    * An array of text fields where the user enters guess.
    */
@@ -199,7 +212,8 @@ public class CandleGameView extends JPanel
       new ImageIcon("src/images/END_MESSAGE.PNG");
   /**
    * A button that allows the user to quit the game.
-   * */
+   *
+   */
   private final JButton quitButton;
   /**
    * A button that allows the user to open the instructions panel.
@@ -218,12 +232,15 @@ public class CandleGameView extends JPanel
    * Initializes all it's components,
    * and connects the View to the Controller
    *
-   * @param candleGameViewModel for the CandleGameViewModel
-   * @param homeViewModel for the HomeViewModel
+   * @param candleGameViewModel         for the CandleGameViewModel
+   * @param homeViewModel               for the HomeViewModel
+   * @param inspirationalQuoteViewModel for the InspirationQuoteViewModel
    */
   public CandleGameView(final CandleGameViewModel candleGameViewModel,
-                        final HomeViewModel homeViewModel) {
+                        final HomeViewModel homeViewModel,
+                        final InspirationalQuoteViewModel inspirationalQuoteViewModel) {
     this.homeViewModel = homeViewModel;
+    this.inspirationalQuoteViewModel = inspirationalQuoteViewModel;
     this.candleGameViewModel = candleGameViewModel;
     this.candleGameViewModel.addListener(this);
     this.setLayout(null);
@@ -270,6 +287,7 @@ public class CandleGameView extends JPanel
     this.add(submitButton);
 
     //TODO new Jlabel, add Bounds of the Jlabel, Jlabel stuff
+
     // Background
     backGround = new JLabel(new ImageIcon("src/images/CANDLE_GAME_BG.png"));
     backGround.setBounds(0, 0, BACKGROUND_WIDTH, BACKGROUND_HEIGHT);
@@ -322,28 +340,26 @@ public class CandleGameView extends JPanel
           }
         }
       });
-
-        // Inspirational Quote
-        inspirationalQuote = new JLabel("", JLabel.CENTER);
-        inspirationalQuote.setBounds(40, 460, 720, 40);
-        inspirationalQuote.setFont(FontManager.getWinkle(20f));
-        inspirationalQuote.setForeground(Color.decode("#362514"));
-        inspirationalQuote.setVisible(false);
-        this.add(inspirationalQuote);
-        this.setComponentZOrder(inspirationalQuote, 0);
-        this.setComponentZOrder(background, this.getComponentCount() - 1);
-
-        inspQuoteAuthor = new JLabel("", JLabel.CENTER);
-        inspQuoteAuthor.setBounds(40, 480, 720, 30);
-        inspQuoteAuthor.setFont(FontManager.getWinkle(20f));
-        inspQuoteAuthor.setForeground(Color.decode("#362514"));
-        inspQuoteAuthor.setVisible(false);
-        this.add(inspQuoteAuthor);
-        this.setComponentZOrder(inspirationalQuote, 0);
-        this.setComponentZOrder(background, this.getComponentCount() - 1);
-
-
     }
+
+    // Inspirational Quote
+    inspirationalQuote = new JLabel("", JLabel.CENTER);
+    inspirationalQuote.setBounds(40, 460, 720, 40);
+    inspirationalQuote.setFont(FontManager.getWinkle(20f));
+    inspirationalQuote.setForeground(Color.decode("#362514"));
+    inspirationalQuote.setVisible(false);
+    this.add(inspirationalQuote);
+    this.setComponentZOrder(inspirationalQuote, 0);
+    this.setComponentZOrder(backGround, this.getComponentCount() - 1);
+
+    inspQuoteAuthor = new JLabel("", JLabel.CENTER);
+    inspQuoteAuthor.setBounds(40, 480, 720, 30);
+    inspQuoteAuthor.setFont(FontManager.getWinkle(20f));
+    inspQuoteAuthor.setForeground(Color.decode("#362514"));
+    inspQuoteAuthor.setVisible(false);
+    this.add(inspQuoteAuthor);
+    this.setComponentZOrder(inspirationalQuote, 0);
+    this.setComponentZOrder(backGround, this.getComponentCount() - 1);
 
     // Candle Flames
     candleFlames = new JLabel[FLAME_SIZE];
@@ -468,26 +484,26 @@ public class CandleGameView extends JPanel
 
     JTextArea instructions = new JTextArea(
         "GOAL\n"
-        +
-        "   - You have 10 attempts to guess a 5 digit code on each candle.\n"
-        +
-        "   - If you can guess the code in 10 attempts, you win the game. \n"
-        +
-        "   - If you do not guess the code in 10 attempts, you lose the game. \n"
-        +
-        "\n"
-        +
-        "Secret Code\n"
-        +
-        "   - The code is 5 digits from 0-9. \n"
-        +
-        "   - More than 2 of the same numbers are possible.\n "
-        +
-        "       - Examples: 11111, 11222, 11345. \n\n"
-        +
+            +
+            "   - You have 10 attempts to guess a 5 digit code on each candle.\n"
+            +
+            "   - If you can guess the code in 10 attempts, you win the game. \n"
+            +
+            "   - If you do not guess the code in 10 attempts, you lose the game. \n"
+            +
+            "\n"
+            +
+            "Secret Code\n"
+            +
+            "   - The code is 5 digits from 0-9. \n"
+            +
+            "   - More than 2 of the same numbers are possible.\n "
+            +
+            "       - Examples: 11111, 11222, 11345. \n\n"
+            +
             "Colours\n"
-        +
-        "   - The colours of the flames on each candle have different representations: \n\n"
+            +
+            "   - The colours of the flames on each candle have different representations: \n\n"
             +
             "    Orange flame: \n"
             +
@@ -508,36 +524,36 @@ public class CandleGameView extends JPanel
             "           - All the 2's are covered "
             +
             "but since the 2 itself is in the code, the middle 2 will still display dim.\n\n"
-        +
+            +
             "    No flame:\n"
-        +
+            +
             "       - Represents that the candle is snuffed "
             +
             "and the digit is not on any character.\n\n"
-        +
-        "Submitting a Guess \n"
-        +
-        " - You can type in the digit in the label, numbers from 0-9.\n"
-        +
-        " - Once you type a digit, it automatically moves to the next box. \n"
-        +
-        " - You can press the backspace key on the label to delete a digit. \n"
-        +
-        " - Click the SUBMIT button to submit a guess\n"
-        +
-        "\n"
-        +
-        "Other information\n"
-        +
-        "   - Previous guesses appear on the right side of the screen\n"
-        +
-        "   - The colour of each digit corresponds to the candle feedback\n"
-        +
-        "   - Your attempts are displayed beside the ? in the game window\n"
-        +
-        "   - Click ? button to view the instructions again\n"
-        +
-        "   - Click the navigation bar to return to other windows."
+            +
+            "Submitting a Guess \n"
+            +
+            " - You can type in the digit in the label, numbers from 0-9.\n"
+            +
+            " - Once you type a digit, it automatically moves to the next box. \n"
+            +
+            " - You can press the backspace key on the label to delete a digit. \n"
+            +
+            " - Click the SUBMIT button to submit a guess\n"
+            +
+            "\n"
+            +
+            "Other information\n"
+            +
+            "   - Previous guesses appear on the right side of the screen\n"
+            +
+            "   - The colour of each digit corresponds to the candle feedback\n"
+            +
+            "   - Your attempts are displayed beside the ? in the game window\n"
+            +
+            "   - Click ? button to view the instructions again\n"
+            +
+            "   - Click the navigation bar to return to other windows."
     );
 
     instructions.setFont(FontManager.getWinkle(INSTRUCTIONS_TEXT_FONT_SIZE));
@@ -568,38 +584,6 @@ public class CandleGameView extends JPanel
     //reset
     if (candleGameViewModel.getPastGuesses().isEmpty()) {
       candlegamereset();
-
-    @Override
-    public void inspirationalQuoteStateChanged() {
-        String quote = inspirationalQuoteViewModel.getQuote();
-        String author = inspirationalQuoteViewModel.getAuthor();
-        System.out.println("******");
-
-        if(quote == null || quote.isEmpty()){
-            return;
-        }
-
-        inspirationalQuote.setText(quote);
-        inspQuoteAuthor.setText("- " + author);
-
-        inspirationalQuote.setVisible(true);
-        inspQuoteAuthor.setVisible(true);
-
-        this.revalidate();
-        this.repaint();
-
-    }
-
-    private void updateCandles(List<String> feedback) {
-        for (int i = 0; i < feedback.size(); i++) {
-            if (feedback.get(i).equals("BRIGHT")) {
-                candleFlames[i].setIcon(brightCandle);
-            } else if (feedback.get(i).equals("DIM")) {
-                candleFlames[i].setIcon(dimCandle);
-            } else {
-                candleFlames[i].setIcon(null);
-            }
-        }
     }
     updateCandles(candleGameViewModel.getCandleFeedback());
     attemptsRemaining.setText(
@@ -608,7 +592,25 @@ public class CandleGameView extends JPanel
         candleGameViewModel.getPastFeedback());
     updateGameCondition(candleGameViewModel.getGameCondition());
   }
+
   //TODO add quote methods
+
+  @Override
+  public void inspirationalQuoteStateChanged() {
+    String quote = inspirationalQuoteViewModel.getQuote();
+    String author = inspirationalQuoteViewModel.getAuthor();
+    if (quote == null || quote.isEmpty()) {
+      return;
+    }
+    inspirationalQuote.setText(quote);
+    inspQuoteAuthor.setText("- " + author);
+
+    inspirationalQuote.setVisible(true);
+    inspQuoteAuthor.setVisible(true);
+
+    this.revalidate();
+    this.repaint();
+  }
 
   private void updateCandles(final List<String> feedback) {
     for (int i = 0; i < feedback.size(); i++) {
@@ -684,9 +686,8 @@ public class CandleGameView extends JPanel
     this.candleGameController = candleGameController;
   }
 
-
-    public void setInspirationalQuoteController(InspirationalQuoteController inspirationalQuoteController) {
-        this.inspirationalQuoteController = inspirationalQuoteController;
-    }
-
+  public void setInspirationalQuoteController(
+      InspirationalQuoteController inspirationalQuoteController) {
+    this.inspirationalQuoteController = inspirationalQuoteController;
+  }
 }
