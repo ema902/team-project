@@ -159,7 +159,7 @@ public class AppBuilder {
         final FlashcardStudyingOutputBoundary presenter = new FlashcardStudyingPresenter(
                 flashcardStudyingViewModel);
 
-        FlashcardDataAccessInterface DAO = new FlashcardDAO();
+        FlashcardDataAccessInterface DAO = new FlashcardDao();
 
         // Initialize Interactor
         final FlashcardStudyingInputBoundary interactor = new FlashcardStudyingInteractor(presenter, DAO);
@@ -271,7 +271,7 @@ public class AppBuilder {
                 ,viewManagerModel, navigationBarViewModel,
                 flashcardStudyingViewModel);
 
-        FlashcardDataAccessInterface DAO = new FlashcardDAO();
+        FlashcardDataAccessInterface DAO = new FlashcardDao();
 
         // Initialize Interactor
         final FlashcardGeneratorInputBoundary interactor = new FlashcardGeneratorInteractor(DAO, presenter);
