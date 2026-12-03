@@ -446,7 +446,7 @@ public class CandleGameView extends JPanel
         +
         "   - If you can guess the code in 10 attempts, you win the game. \n"
         +
-        "   - If do not guess the code in 10 attempts, you lose the game. \n"
+        "   - If you do not guess the code in 10 attempts, you lose the game. \n"
         +
         "\n"
         +
@@ -456,9 +456,37 @@ public class CandleGameView extends JPanel
         +
         "   - More than 2 of the same numbers are possible.\n "
         +
-        "       - Examples: 11111, 11222, 11345. \n"
+        "       - Examples: 11111, 11222, 11345. \n\n"
         +
-        "\n"
+            "Colours\n"
+        +
+        "   - The colours of the flames on each candle have different representations: \n\n"
+            +
+            "    Orange flame: \n"
+            +
+            "       - Represents a bright candle and the digit is on the correct candle.\n\n"
+            +
+            "    Red flame: \n"
+            +
+            "      - Represents a dim candle and the digit is in the code, "
+            +
+            "but on the wrong candle.\n"
+            +
+            "        - REMEMBER: As long as the candle is dim, the code is in it.\n\n"
+            +
+            "        - Example Code 12325 and Guess: 12225.\n"
+            +
+            "        - The returned feedback would be: bright, bright, dim, bright, bright.\n"
+            +
+            "           - All the 2's are covered "
+            +
+            "but since the 2 itself is in the code, the middle 2 will still display dim.\n\n"
+        +
+            "    No flame:\n"
+        +
+            "       - Represents that the candle is snuffed "
+            +
+            "and the digit is not on any character.\n\n"
         +
         "Submitting a Guess \n"
         +
