@@ -4,13 +4,15 @@ import use_case.use_case_EvaluateGuess.EvaluateGuessInputBoundary;
 import use_case.use_case_EvaluateGuess.EvaluateGuessInputData;
 
 public class EvaluateGuessController {
-    private final EvaluateGuessInputBoundary inputBoundary;
+  private final EvaluateGuessInputBoundary inputBoundary;
 
-    public EvaluateGuessController(EvaluateGuessInputBoundary inputBoundary) {
-        this.inputBoundary = inputBoundary;
-    }
-    public void execute (String guess) {
-        EvaluateGuessInputData inputData = new EvaluateGuessInputData(guess);
-        inputBoundary.execute(inputData);
-    }
+  public EvaluateGuessController(
+      final EvaluateGuessInputBoundary inputBoundary) {
+    this.inputBoundary = inputBoundary;
+  }
+
+  public void execute(String guess) {
+    EvaluateGuessInputData inputData = new EvaluateGuessInputData(guess);
+    inputBoundary.execute(inputData);
+  }
 }
