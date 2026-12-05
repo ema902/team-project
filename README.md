@@ -13,7 +13,7 @@ Education & Productivity
 ## Project Description
 A desktop study application designed to help students manage their time and make the most of their study sessions. The app combines a customizable pomodoro timer with features for both phases of a study session: a flashcard generator and reviewer during focus periods, and a mini-game to help students recharge during their breaks. By combining all of these features in one place, the app aims to make it easier to maintain a consistent and balanced study routine without the distraction of switching between different apps.
 
--
+---
 
 ## User Stories (For each group member):
 
