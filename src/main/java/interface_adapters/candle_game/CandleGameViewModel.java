@@ -9,63 +9,111 @@ import java.util.List;
 
 public class CandleGameViewModel {
 
-    private List<String> candleFeedback;
-    private int attemptsRemaining;
-    private String gameCondition;
-    private List<List<String>> pastGuesses;
-    private List<List<String>> pastFeedback;
-    private final List<CandleGameViewModelListener> listeners = new ArrayList<>();
+  private List<String> candleFeedback;
+  private int attemptsRemaining;
+  private String gameCondition;
+  private List<List<String>> pastGuesses;
+  private List<List<String>> pastFeedback;
+  private final List<CandleGameViewModelListener> listeners = new ArrayList<>();
 
-    public List<String> getCandleFeedback() {
-        return candleFeedback;
-    }
+  /**
+   * Returns the feedback for the candle flames.
+   */
+  public List<String> getCandleFeedback() {
+    return candleFeedback;
+  }
 
-    public void setCandleFeedback(List<String> candleFeedback) {
-        this.candleFeedback = candleFeedback;
-    }
+  /**
+   * Sets the feedback for the candle flames.
+   */
+  public void setCandleFeedback(List<String> candleFeedback) {
+    this.candleFeedback = candleFeedback;
+  }
 
-    public List<List<String>> getPastGuesses() {
-        return pastGuesses;
-    }
-    public void setPastGuesses(List<List<String>> pastGuesses) {
-        this.pastGuesses = pastGuesses;
-    }
+  /**
+   * Returns the nested list for the past guesses.
+   */
+  public List<List<String>> getPastGuesses() {
+    return pastGuesses;
+  }
 
-    public List<List<String>> getPastFeedback() {
-        return pastFeedback;
-    }
-    public void setPastFeedback(List<List<String>> pastFeedback) {
-        this.pastFeedback = pastFeedback;
-    }
+  /**
+   * Sets the nested list of the past guesses.
+   */
+  public void setPastGuesses(List<List<String>> pastGuesses) {
+    this.pastGuesses = pastGuesses;
+  }
 
-    public int getAttemptsRemaining(){
-        return attemptsRemaining;
-    }
-    public void setAttemptsRemaining(int attemptsRemaining) {
-        this.attemptsRemaining = attemptsRemaining;
-    }
+  /**
+   * Returns the nested feedback for the past guesses.
+   */
+  public List<List<String>> getPastFeedback() {
+    return pastFeedback;
+  }
 
-    public String getGameCondition() {
-        return gameCondition;
-    }
+  /**
+   * Sets the nested feedback for the past guesses.
+   */
+  public void setPastFeedback(List<List<String>> pastFeedback) {
+    this.pastFeedback = pastFeedback;
+  }
 
-    public void setGameCondition(String gameCondition) {
-        this.gameCondition = gameCondition;
-    }
+  /**
+   * Returns the user's remaining attempts.
+   */
+  public int getAttemptsRemaining() {
+    return attemptsRemaining;
+  }
 
-    /**
-     * Registers a listener to be notified when the Evaluate Guess View Model changes.
-     * @param listener a View
-     */
+  /**
+   * Sets the remaining attempts.
+   */
+  public void setAttemptsRemaining(int attemptsRemaining) {
+    this.attemptsRemaining = attemptsRemaining;
+  }
 
-    public void addListener(CandleGameViewModelListener listener) {
-        listeners.add(listener);
-    }
+  /**
+   * Returns the game's condition.
+   *
+   * @return the game condition
+   */
+  public String getGameCondition() {
+    return gameCondition;
+  }
+  /**
+   * Sets the game's condition.
+   *
+   */
 
-    void notifyStateChanged() {
-        for (CandleGameViewModelListener listener : listeners) {
-            listener.candleGameStateChanged();
-        }
+  public void setGameCondition(String gameCondition) {
+    this.gameCondition = gameCondition;
+  }
+
+  /**
+   * Set message to current message.
+   *
+   * @param message the message to set error
+   */
+  public void setMessage(String message) {
+    // This method is empty because it represents the fail view.
+  }
+
+  /**
+   * Registers a listener to be notified when the Evaluate Guess View Model changes.
+   *
+   * @param listener to be notified when the view model changes.
+   */
+  public void addListener(CandleGameViewModelListener listener) {
+    listeners.add(listener);
+  }
+
+  /**
+   * Notifies when the games state has changed.
+   */
+  void notifyStateChanged() {
+    for (CandleGameViewModelListener listener : listeners) {
+      listener.candleGameStateChanged();
     }
+  }
 
 }
