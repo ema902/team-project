@@ -266,7 +266,32 @@ Main Success Scenario:
 ---
 ## Design Diagrams
 ### UML Class Diagram
+Start Timer UML
+<img width="2796" height="1447" alt="start timer uml" src="https://github.com/user-attachments/assets/ccbad553-1e44-4db7-95ca-00d6755fca19" />
+
+Cancel Timer UML
+<img width="2574" height="1398" alt="cancel timer uml" src="https://github.com/user-attachments/assets/47d752a9-d9f0-4467-9ce1-2de799e1570e" />
+
+Adjust Timer Settings UML
+<img width="1679" height="1277" alt="timer settings uml" src="https://github.com/user-attachments/assets/a562a67c-a3cc-4fee-b2bd-03cc7bb8494b" />
+
+Navigate Application Views UML
+<img width="2118" height="1310" alt="menu bar uml" src="https://github.com/user-attachments/assets/7d0c0ce4-1443-4595-9714-aefb2c38ccab" />
+
+
 ### Sequence Diagrams
+Start Timer Sequence Diagram
+<img width="1643" height="1035" alt="start timer sequence diagram" src="https://github.com/user-attachments/assets/5bf4f6cd-d1c1-48a3-be5c-3b609a8876d0" />
+
+Cancel Timer Sequence Diagram
+<img width="1655" height="540" alt="cancel timer sequence" src="https://github.com/user-attachments/assets/b6318ddd-e003-4919-93f7-3c8c4899d297" />
+
+Adjust Timer Settings Sequence Diagram
+<img width="1186" height="436" alt="open settings sequence" src="https://github.com/user-attachments/assets/aef9c03f-6d75-489c-9dec-02dcdebab048" />
+
+Navigate Application Views Sequence Diagram
+<img width="1319" height="452" alt="menu bar sequence" src="https://github.com/user-attachments/assets/58fdd53e-6fd7-4ce4-822f-67751f5113bf" />
+
 ---
 ## How to Run
 1. Open the Main.java file.
