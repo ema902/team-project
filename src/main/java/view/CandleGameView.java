@@ -1,7 +1,5 @@
 package view;
 
-
-import entities.InspirationalQuote;
 import interface_adapters.InspirationalQuote.InspirationalQuoteController;
 import interface_adapters.InspirationalQuote.InspirationalQuoteViewModel;
 
