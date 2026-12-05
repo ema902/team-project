@@ -19,8 +19,6 @@ import java.awt.*;
 
 public class CandleGameView extends JPanel implements ActionListener, CandleGameViewModelListener, InspirationalQuoteViewModelListener {
 
-    // TODO add inspirational view modal
-    // TODO make JLabel inspirational quote
     private final HomeViewModel homeViewModel;
     private final CandleGameViewModel candleGameViewModel;
     private EvaluateGuessController evaluateGuessController;
@@ -196,7 +194,7 @@ public class CandleGameView extends JPanel implements ActionListener, CandleGame
         // Inspirational Quote
         inspirationalQuote = new JLabel("", JLabel.CENTER);
         inspirationalQuote.setBounds(40, 460, 720, 40);
-        inspirationalQuote.setFont(FontManager.getWinkle(20f));
+        inspirationalQuote.setFont(FontManager.getWinkle(18f));
         inspirationalQuote.setForeground(Color.decode("#362514"));
         inspirationalQuote.setVisible(false);
         this.add(inspirationalQuote);
@@ -204,7 +202,7 @@ public class CandleGameView extends JPanel implements ActionListener, CandleGame
         this.setComponentZOrder(background, this.getComponentCount() - 1);
 
         inspQuoteAuthor = new JLabel("", JLabel.CENTER);
-        inspQuoteAuthor.setBounds(40, 480, 720, 30);
+        inspQuoteAuthor.setBounds(40, 490, 720, 30);
         inspQuoteAuthor.setFont(FontManager.getWinkle(20f));
         inspQuoteAuthor.setForeground(Color.decode("#362514"));
         inspQuoteAuthor.setVisible(false);
@@ -340,21 +338,37 @@ public class CandleGameView extends JPanel implements ActionListener, CandleGame
     @Override
     public void inspirationalQuoteStateChanged() {
         String quote = inspirationalQuoteViewModel.getQuote();
+
+        //cleaning
+        quote = quote.replace("\u2018", "'").replace("\u2019", "'");
+        // u2018 left curl u2019 right curl apostrophe
+
         String author = inspirationalQuoteViewModel.getAuthor();
-        System.out.println("******");
 
         if(quote == null || quote.isEmpty()){
             return;
         }
 
-        inspirationalQuote.setText(quote);
+        this.revalidate();
+        this.repaint();
+
+        int fontSize = 18;
+
+        if (quote.length() > 150){
+            fontSize = 15;
+        } if (quote.length() > 200){
+            fontSize = 13;
+        }
+        inspirationalQuote.setFont(FontManager.getWinkle(fontSize));
+
+        String formattedQuote = quote.replaceAll("\\s+", " ").trim();
+        // so that any whitespace character will be replaced by " "
+        inspirationalQuote.setText(formattedQuote);
         inspQuoteAuthor.setText("- " + author);
 
         inspirationalQuote.setVisible(true);
         inspQuoteAuthor.setVisible(true);
 
-        this.revalidate();
-        this.repaint();
 
     }
 
