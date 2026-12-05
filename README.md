@@ -1,22 +1,4 @@
 # Team Project
-
-Please keep this up-to-date with information about your project throughout the term.
-
-The readme should include information such as:
-- a summary of what your application is all about
-    - A study app that tracks assignments todo tasks. Our app provides a calming relaxing environment for studying by having study sessions and breaks. 
-- a list of the user stories, along with who is responsible for each one
-- information about the API(s) that your project uses
-    - Inspirational Quotes: https://api-ninjas.com/api/quotes#v2-quotes 
-  - RANDOM.ORG: random number generation https://api.random.org/dashboard
-  - CountdownShare: countdown timer https://countdownshare.com/api/v1
-  - Figma: Images https://developers.figma.com/docs/rest-api/
-- screenshots or animations demonstrating current functionality
-
-By keeping this README up-to-date,
-your team will find it easier to prepare for the final presentation
-at the end of the term.
-
 # Project Name
 ## Team Information
 ### Team Members
@@ -296,6 +278,4 @@ Navigate Application Views Sequence Diagram
 ## How to Run
 1. Open the Main.java file.
 2. Run the program and follow the on-screen instructions.
----
-## Notes
-[Any additional project information.]
+
