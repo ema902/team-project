@@ -1,5 +1,5 @@
 # Team Project
-# Project Name
+# Pawmodoro
 ## Team Information
 ### Team Members
 - Ava
