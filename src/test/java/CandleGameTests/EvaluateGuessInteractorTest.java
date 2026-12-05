@@ -3,10 +3,10 @@ package CandleGameTests;
 import entities.Game.CandleGame;
 import entities.Game.CandleGameSession;
 import org.junit.Test;
-import use_case.use_case_EvaluateGuess.EvaluateGuessInputData;
-import use_case.use_case_EvaluateGuess.EvaluateGuessInteractor;
-import use_case.use_case_EvaluateGuess.EvaluateGuessOutputBoundary;
-import use_case.use_case_EvaluateGuess.EvaluateGuessOutputData;
+import use_case.evaluate_guess.EvaluateGuessInputData;
+import use_case.evaluate_guess.EvaluateGuessInteractor;
+import use_case.evaluate_guess.EvaluateGuessOutputBoundary;
+import use_case.evaluate_guess.EvaluateGuessOutputData;
 
 import java.util.Arrays;
 

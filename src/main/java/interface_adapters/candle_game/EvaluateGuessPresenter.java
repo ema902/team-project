@@ -1,8 +1,8 @@
 package interface_adapters.candle_game;
 
 import java.util.List;
-import use_case.use_case_EvaluateGuess.EvaluateGuessOutputBoundary;
-import use_case.use_case_EvaluateGuess.EvaluateGuessOutputData;
+import use_case.evaluate_guess.EvaluateGuessOutputBoundary;
+import use_case.evaluate_guess.EvaluateGuessOutputData;
 
 /**
  * The Presenter for the Evaluate Guess Use Case.

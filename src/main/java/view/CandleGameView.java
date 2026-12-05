@@ -1,14 +1,13 @@
 package view;
 
+import interface_adapters.InspirationalQuote.InspirationalQuoteController;
+import interface_adapters.InspirationalQuote.InspirationalQuoteViewModel;
+import interface_adapters.InspirationalQuote.InspirationalQuoteViewModelListener;
 import interface_adapters.candle_game.CandleGameController;
 import interface_adapters.candle_game.CandleGameViewModel;
 import interface_adapters.candle_game.CandleGameViewModelListener;
 import interface_adapters.candle_game.EvaluateGuessController;
 import interface_adapters.home.HomeViewModel;
-import interface_adapters.InspirationalQuote.InspirationalQuoteController;
-import interface_adapters.InspirationalQuote.InspirationalQuoteViewModel;
-import interface_adapters.InspirationalQuote.InspirationalQuoteViewModelListener;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
@@ -38,7 +37,7 @@ import javax.swing.WindowConstants;
 public class CandleGameView extends JPanel
     implements ActionListener, CandleGameViewModelListener, InspirationalQuoteViewModelListener {
 
-  //Constants
+  // Constants
   private static final int ATTEMPTS_REMAIN_X = 75;
   private static final int ATTEMPTS_REMAIN_Y = 80;
   private static final int ATTEMPTS_REMAIN_WIDTH = 500;
@@ -131,9 +130,8 @@ public class CandleGameView extends JPanel
   private static final int FLAME_RED_COLOUR_R = 179;
   private static final int FLAME_RED_COLOUR_G = 27;
   private static final int FLAME_RED_COLOUR_B = 27;
-  //Instance Variables
-  // TODO add inspirational view modal
-  // TODO make JLabel inspirational quote
+
+  // Instance Variables
   /**
    * The View Model for the Home page.
    */
@@ -224,9 +222,6 @@ public class CandleGameView extends JPanel
    */
   private final JButton submitButton;
 
-  //TODO constructor takes inspirational quote as well
-  //TODO and declare it
-
   /**
    * Constructs the Candle Game View.
    * Initializes all it's components,
@@ -245,7 +240,7 @@ public class CandleGameView extends JPanel
     this.candleGameViewModel.addListener(this);
     this.setLayout(null);
 
-    //Attempts Remaining Tracker
+    // Attempts Remaining Tracker
     attemptsRemaining = new JLabel("10");
     attemptsRemaining.setBounds(ATTEMPTS_REMAIN_X, ATTEMPTS_REMAIN_Y,
         ATTEMPTS_REMAIN_WIDTH, ATTEMPTS_REMAIN_HEIGHT);
@@ -285,8 +280,6 @@ public class CandleGameView extends JPanel
     submitButton.setOpaque(true);
     submitButton.setBorderPainted(false);
     this.add(submitButton);
-
-    //TODO new Jlabel, add Bounds of the Jlabel, Jlabel stuff
 
     // Background
     backGround = new JLabel(new ImageIcon("src/images/CANDLE_GAME_BG.png"));
@@ -371,7 +364,7 @@ public class CandleGameView extends JPanel
       this.setComponentZOrder(backGround, this.getComponentCount() - 1);
     }
 
-    //Attempts Recorded
+    // Attempts Recorded
     attempts = new JLabel[ATTEMPTS_SIZE][DIGIT_SIZE];
     for (int i = 0; i < attempts.length; i++) {
       for (int c = 0; c < attempts[i].length; c++) {
@@ -435,9 +428,11 @@ public class CandleGameView extends JPanel
       }
     }
   }
-  // Reset
+  /**
+   * Resets the Candle Game.
+   */
 
-  public void candlegamereset() {
+  public void candleGameReset() {
     for (JLabel flames : candleFlames) { // null the candles
       flames.setIcon(null);
     }
@@ -454,6 +449,9 @@ public class CandleGameView extends JPanel
 
   }
 
+  /**
+   * Opens the instructions.
+   */
   private void instructionsOpen() {
     JFrame instructionsFrame = new JFrame("Instructions for Light it Up!");
     instructionsFrame.setMinimumSize(
@@ -581,9 +579,9 @@ public class CandleGameView extends JPanel
 
   @Override
   public void candleGameStateChanged() {
-    //reset
+    // Reset
     if (candleGameViewModel.getPastGuesses().isEmpty()) {
-      candlegamereset();
+      candleGameReset();
     }
     updateCandles(candleGameViewModel.getCandleFeedback());
     attemptsRemaining.setText(
@@ -592,8 +590,6 @@ public class CandleGameView extends JPanel
         candleGameViewModel.getPastFeedback());
     updateGameCondition(candleGameViewModel.getGameCondition());
   }
-
-  //TODO add quote methods
 
   @Override
   public void inspirationalQuoteStateChanged() {
@@ -612,6 +608,11 @@ public class CandleGameView extends JPanel
     this.repaint();
   }
 
+  /**
+   * Updates the images of the flames for each candle.
+   *
+   * @param feedback the list containing the candle type of each candle.
+   */
   private void updateCandles(final List<String> feedback) {
     for (int i = 0; i < feedback.size(); i++) {
       if (feedback.get(i).equals("BRIGHT")) {
@@ -624,6 +625,12 @@ public class CandleGameView extends JPanel
     }
   }
 
+  /**
+   * Prints the past guesses with corresponding color of candle flame.
+   *
+   * @param guesses the nested list containing the digit for each guess.
+   * @param feedback the nested list containing the candle type of each digit in the guess.
+   */
   private void printPastGuesses(final List<List<String>> guesses,
                                 final List<List<String>> feedback) {
     for (int i = 0; i < guesses.size(); i++) {
@@ -649,6 +656,11 @@ public class CandleGameView extends JPanel
     }
   }
 
+  /**
+   * Updates the game condition of the game.
+   *
+   * @param gameCondition the game condition of the game.
+   */
   private void updateGameCondition(final String gameCondition) {
     if (gameCondition.equals("WON")) {
       message.setIcon(winMessage);
@@ -686,6 +698,11 @@ public class CandleGameView extends JPanel
     this.candleGameController = candleGameController;
   }
 
+  /**
+   * Sets the controller to be controller for the Inspiration Quote use case.
+   *
+   * @param inspirationalQuoteController is the inspirationalQuoteController.
+   */
   public void setInspirationalQuoteController(
       InspirationalQuoteController inspirationalQuoteController) {
     this.inspirationalQuoteController = inspirationalQuoteController;

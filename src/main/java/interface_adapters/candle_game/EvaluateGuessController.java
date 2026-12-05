@@ -1,7 +1,7 @@
 package interface_adapters.candle_game;
 
-import use_case.use_case_EvaluateGuess.EvaluateGuessInputBoundary;
-import use_case.use_case_EvaluateGuess.EvaluateGuessInputData;
+import use_case.evaluate_guess.EvaluateGuessInputBoundary;
+import use_case.evaluate_guess.EvaluateGuessInputData;
 
 /**
  * Controller for the Evaluate Guess use case.
