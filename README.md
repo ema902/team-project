@@ -235,8 +235,8 @@ Main Success Scenario:
 | Grace | Use Case 1-4 |
 | Ema | Use Case 5 |
 | Ava | Use Case 6 |
-| Miray | Use Case 7|
-| Sophia | Use Case 8|
+| Miray | Use Case 7-8|
+| Sophia | Use Case 9|
 
 ## Entities
 ### Entity 1 - Session
