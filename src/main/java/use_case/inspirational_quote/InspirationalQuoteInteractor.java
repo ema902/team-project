@@ -25,6 +25,8 @@ public class InspirationalQuoteInteractor implements InspirationalQuoteInputBoun
         try {
             quote = dataAccess.getRandomQuote();
         } catch (Exception e) {
+            System.out.println("Quote API failed: " + e);
+            e.printStackTrace();
             quote = fixQuote;
 
         }
