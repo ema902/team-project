@@ -12,7 +12,6 @@ import use_case.flashcard_generator.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-@SuppressWarnings("ExtractMethodRecommender")
 public class FlashcardGeneratorInteractorTest {
 
     /**
@@ -263,6 +262,90 @@ void failureIncorrectOrderTest() {
     FlashcardGeneratorInputBoundary interactor = new FlashcardGeneratorInteractor(flashcardRepository, flashcardPresenter);
     interactor.execute(inputData);
 }
+
+    /**
+     * Tests that a TextPiece containing null text results in a formatting error.
+     */
+    @Test
+    void failureNullTextTest() {
+        List<FlashcardGeneratorInputData.TextPiece> textPieces = new ArrayList<>();
+        textPieces.add(new FlashcardGeneratorInputData.TextPiece(null, true));
+
+        FlashcardGeneratorInputData inputData = new FlashcardGeneratorInputData(textPieces);
+        FlashcardDataAccessInterface flashcardRepository = new InMemoryFlashcardDAO();
+
+        FlashcardGeneratorOutputBoundary flashcardPresenter = new FlashcardGeneratorOutputBoundary() {
+            @Override
+            public void prepareSuccessView(FlashcardGeneratorOutputData data) {
+                fail("Use case success is unexpected.");
+            }
+
+            @Override
+            public void prepareFailView(String error) {
+                assertEquals("Incorrect format (empty space)", error);
+            }
+        };
+
+        FlashcardGeneratorInputBoundary interactor =
+            new FlashcardGeneratorInteractor(flashcardRepository, flashcardPresenter);
+        interactor.execute(inputData);
+    }
+
+    /**
+     * Tests that entering only whitespace results in an empty input error.
+     */
+    @Test
+    void failureOnlyWhiteSpaceTest() {
+        List<FlashcardGeneratorInputData.TextPiece> textPieces = new ArrayList<>();
+        textPieces.add(new FlashcardGeneratorInputData.TextPiece("   ", true));
+        textPieces.add(new FlashcardGeneratorInputData.TextPiece("   ", false));
+
+        FlashcardGeneratorInputData inputData = new FlashcardGeneratorInputData(textPieces);
+        FlashcardDataAccessInterface flashcardRepository = new InMemoryFlashcardDAO();
+
+        FlashcardGeneratorOutputBoundary flashcardPresenter = new FlashcardGeneratorOutputBoundary() {
+            @Override
+            public void prepareSuccessView(FlashcardGeneratorOutputData data) {
+                fail("Use case success is unexpected.");
+            }
+
+            @Override
+            public void prepareFailView(String error) {
+                assertEquals("You have to enter at least one question and answer", error);
+            }
+        };
+
+        FlashcardGeneratorInputBoundary interactor =
+            new FlashcardGeneratorInteractor(flashcardRepository, flashcardPresenter);
+        interactor.execute(inputData);
+    }
+    /**
+     * Tests that a null TextPiece results in a formatting error.
+     */
+    @Test
+    void failureNullPieceTest() {
+        List<FlashcardGeneratorInputData.TextPiece> textPieces = new ArrayList<>();
+        textPieces.add(null);
+
+        FlashcardGeneratorInputData inputData = new FlashcardGeneratorInputData(textPieces);
+        FlashcardDataAccessInterface flashcardRepository = new InMemoryFlashcardDAO();
+
+        FlashcardGeneratorOutputBoundary flashcardPresenter = new FlashcardGeneratorOutputBoundary() {
+            @Override
+            public void prepareSuccessView(FlashcardGeneratorOutputData data) {
+                fail("Use case success is unexpected.");
+            }
+
+            @Override
+            public void prepareFailView(String error) {
+                assertEquals("Incorrect format (empty space)", error);
+            }
+        };
+
+        FlashcardGeneratorInputBoundary interactor =
+            new FlashcardGeneratorInteractor(flashcardRepository, flashcardPresenter);
+        interactor.execute(inputData);
+    }
 }
 
 
