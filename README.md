@@ -1,5 +1,5 @@
 # Team Project
-# Pawmodoro
+# Paw-modoro
 ## Team Information
 ### Team Members
 - Ava
