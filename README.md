@@ -39,7 +39,10 @@ As a student playing the break game, I want to receive feedback on my submitted 
 ### User Story 7 - Miray:
 As a student, I want to play a game during my break so that I can wind down and relax after my study session. 
 
-### User Story 8 - Sophia:
+### User Story 7 - Miray:
+As a student, I want to receive inspirational quotes after each game session to get my head together.  
+
+### User Story 9 - Sophia:
 As a student, I want to review my flashcards so I can remember the material. 
 
 ## Use Cases
