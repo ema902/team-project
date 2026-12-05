@@ -33,8 +33,7 @@ As a student, I want to switch between different screens in the app so that I ca
 As a student, I want to generate flashcards in a timely manner so that I could study for my classes 
 
 ### User Story 6 - Ava:
-As a student, I want to start a break timer so that I can take periodic breaks after studying. 
-As a student playing the break game, I want to receive feedback on my submitted code so that I figure out the secret code. 
+As a student playing the break game, I want to receive feedback on my submitted guess so that I change my next guess to win the game.
 
 ### User Story 7 - Miray:
 As a student, I want to play a game during my break so that I can wind down and relax after my study session. 
