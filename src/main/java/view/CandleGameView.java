@@ -34,7 +34,7 @@ import javax.swing.WindowConstants;
  * The View for when the user first enters the game.
  * Provides the game interface.
  */
-public class CandleGameView extends JPanel
+public class CandleGameView
     implements ActionListener, CandleGameViewModelListener, InspirationalQuoteViewModelListener {
 
   // Constants
@@ -221,6 +221,10 @@ public class CandleGameView extends JPanel
    * A button that allows the user to submit a guess.
    */
   private final JButton submitButton;
+  /**
+   * A button that allows the user to submit a guess.
+   */
+  private final JPanel mainPanel;
 
   /**
    * Constructs the Candle Game View.
@@ -238,14 +242,15 @@ public class CandleGameView extends JPanel
     this.inspirationalQuoteViewModel = inspirationalQuoteViewModel;
     this.candleGameViewModel = candleGameViewModel;
     this.candleGameViewModel.addListener(this);
-    this.setLayout(null);
+    mainPanel = new JPanel();
+    mainPanel.setLayout(null);
 
     // Attempts Remaining Tracker
     attemptsRemaining = new JLabel("10");
     attemptsRemaining.setBounds(ATTEMPTS_REMAIN_X, ATTEMPTS_REMAIN_Y,
         ATTEMPTS_REMAIN_WIDTH, ATTEMPTS_REMAIN_HEIGHT);
     attemptsRemaining.setFont(FontManager.getWinkle(ATTEMPTS_REMAIN_FONT_SIZE));
-    this.add(attemptsRemaining);
+    mainPanel.add(attemptsRemaining);
 
     // Quit Button
     quitButton = new JButton("QUIT");
@@ -256,7 +261,7 @@ public class CandleGameView extends JPanel
     quitButton.addActionListener(this);
     quitButton.setOpaque(true);
     quitButton.setBorderPainted(false);
-    this.add(quitButton);
+    mainPanel.add(quitButton);
 
     // Instructions Button
     instructionsButton = new JButton("?");
@@ -268,7 +273,7 @@ public class CandleGameView extends JPanel
     instructionsButton.addActionListener(this);
     instructionsButton.setOpaque(true);
     instructionsButton.setBorderPainted(false);
-    this.add(instructionsButton);
+    mainPanel.add(instructionsButton);
 
     // Submit Button
     submitButton = new JButton("SUBMIT");
@@ -279,14 +284,14 @@ public class CandleGameView extends JPanel
     submitButton.addActionListener(this);
     submitButton.setOpaque(true);
     submitButton.setBorderPainted(false);
-    this.add(submitButton);
+    mainPanel.add(submitButton);
 
     // Background
     backGround = new JLabel(new ImageIcon("src/images/CANDLE_GAME_BG.png"));
     backGround.setBounds(0, 0, BACKGROUND_WIDTH, BACKGROUND_HEIGHT);
-    this.add(backGround);
+    mainPanel.add(backGround);
     // Make sure it is the bottom Layer
-    this.setComponentZOrder(backGround, this.getComponentCount() - 1);
+    mainPanel.setComponentZOrder(backGround, mainPanel.getComponentCount() - 1);
 
     // Number Boxes
     numberBoxes = new JTextField[LABEL_SIZE];
@@ -296,7 +301,7 @@ public class CandleGameView extends JPanel
           LABEL_Y, LABEL_WIDTH, LABEL_HEIGHT);
       numberBoxes[i].setFont(FontManager.getWinkle(LABEL_FONT_SIZE));
       numberBoxes[i].setHorizontalAlignment(SwingConstants.CENTER);
-      this.add(numberBoxes[i]);
+      mainPanel.add(numberBoxes[i]);
     }
     // Only 1 digit per box and goes to next box after you type
 
@@ -341,18 +346,18 @@ public class CandleGameView extends JPanel
     inspirationalQuote.setFont(FontManager.getWinkle(20f));
     inspirationalQuote.setForeground(Color.decode("#362514"));
     inspirationalQuote.setVisible(false);
-    this.add(inspirationalQuote);
-    this.setComponentZOrder(inspirationalQuote, 0);
-    this.setComponentZOrder(backGround, this.getComponentCount() - 1);
+    mainPanel.add(inspirationalQuote);
+    mainPanel.setComponentZOrder(inspirationalQuote, 0);
+    mainPanel.setComponentZOrder(backGround, mainPanel.getComponentCount() - 1);
 
     inspQuoteAuthor = new JLabel("", JLabel.CENTER);
     inspQuoteAuthor.setBounds(40, 480, 720, 30);
     inspQuoteAuthor.setFont(FontManager.getWinkle(20f));
     inspQuoteAuthor.setForeground(Color.decode("#362514"));
     inspQuoteAuthor.setVisible(false);
-    this.add(inspQuoteAuthor);
-    this.setComponentZOrder(inspirationalQuote, 0);
-    this.setComponentZOrder(backGround, this.getComponentCount() - 1);
+    mainPanel.add(inspQuoteAuthor);
+    mainPanel.setComponentZOrder(inspirationalQuote, 0);
+    mainPanel.setComponentZOrder(backGround, mainPanel.getComponentCount() - 1);
 
     // Candle Flames
     candleFlames = new JLabel[FLAME_SIZE];
@@ -360,8 +365,8 @@ public class CandleGameView extends JPanel
       candleFlames[i] = new JLabel();
       candleFlames[i].setBounds(FLAME_X + (i * FLAME_X_SHIFT),
           FLAME_Y, FLAME_WIDTH, FLAME_HEIGHT);
-      this.add(candleFlames[i]);
-      this.setComponentZOrder(backGround, this.getComponentCount() - 1);
+      mainPanel.add(candleFlames[i]);
+      mainPanel.setComponentZOrder(backGround, mainPanel.getComponentCount() - 1);
     }
 
     // Attempts Recorded
@@ -373,13 +378,13 @@ public class CandleGameView extends JPanel
             ATTEMPTS_Y + (i * ATTEMPTS_Y_SHIFT),
             ATTEMPTS_WIDTH, ATTEMPTS_HEIGHT);
         attempts[i][c].setFont(FontManager.getWinkle(ATTEMPTS_FONT_SIZE));
-        this.add(attempts[i][c]);
+        mainPanel.add(attempts[i][c]);
       }
     }
-    this.setComponentZOrder(backGround, this.getComponentCount() - 1);
+    mainPanel.setComponentZOrder(backGround, mainPanel.getComponentCount() - 1);
 
     // Initializes the game as soon as it opens
-    this.addComponentListener(new ComponentAdapter() {
+    mainPanel.addComponentListener(new ComponentAdapter() {
       @Override
       public void componentShown(final ComponentEvent e) {
         if (candleGameController != null) {
@@ -391,14 +396,14 @@ public class CandleGameView extends JPanel
     // Adds the timer to the view
     TimerDisplayPanel timerPanel = new TimerDisplayPanel(homeViewModel);
     timerPanel.setBounds(TIMER_X, 0, TIMER_WIDTH, TIMER_HEIGHT);
-    this.add(timerPanel);
-    this.setComponentZOrder(backGround, this.getComponentCount() - 1);
+    mainPanel.add(timerPanel);
+    mainPanel.setComponentZOrder(backGround, mainPanel.getComponentCount() - 1);
 
     // Initialize the message when you win or lose the game
     message = new JLabel();
     message.setBounds(MESSAGE_X, MESSAGE_Y, MESSAGE_WIDTH, MESSAGE_HEIGHT);
-    this.add(message);
-    this.setComponentZOrder(backGround, this.getComponentCount() - 1);
+    mainPanel.add(message);
+    mainPanel.setComponentZOrder(backGround, mainPanel.getComponentCount() - 1);
 
   }
 
@@ -573,7 +578,7 @@ public class CandleGameView extends JPanel
 
     instructionsFrame.setDefaultCloseOperation(
         WindowConstants.DISPOSE_ON_CLOSE);
-    instructionsFrame.setLocationRelativeTo(this);
+    instructionsFrame.setLocationRelativeTo(mainPanel);
     instructionsFrame.setVisible(true);
   }
 
@@ -604,8 +609,8 @@ public class CandleGameView extends JPanel
     inspirationalQuote.setVisible(true);
     inspQuoteAuthor.setVisible(true);
 
-    this.revalidate();
-    this.repaint();
+    mainPanel.revalidate();
+    mainPanel.repaint();
   }
 
   /**
@@ -707,4 +712,14 @@ public class CandleGameView extends JPanel
       InspirationalQuoteController inspirationalQuoteController) {
     this.inspirationalQuoteController = inspirationalQuoteController;
   }
+
+  /**
+   * Get the Main panel.
+   *
+   * @return the main panel.
+   */
+  public JPanel getMainPanel() {
+    return mainPanel;
+  }
+
 }

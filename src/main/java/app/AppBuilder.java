@@ -146,7 +146,7 @@ public class AppBuilder {
         candleGameViewModel = new CandleGameViewModel();
         inspirationalQuoteViewModel = new InspirationalQuoteViewModel();
         candleGameView = new CandleGameView(candleGameViewModel, homeViewModel, inspirationalQuoteViewModel);
-        cardPanel.add(candleGameView, ViewNames.GAME);
+        cardPanel.add(candleGameView.getMainPanel(), ViewNames.GAME);
         return this;
     }
 
