@@ -164,30 +164,31 @@ Name: Evaluate Guess and Generate Feedback
 
 Primary Actor: Student
 
-Preconditions: Student is playing CandleGame, Break Timer is still ongoing
+Preconditions: Student is playing the game.
 
 Trigger: The student enters a guess and clicks the submit button.
 
-Success Outcome: The student's guess is checked with secret code, candle feedback is generated for each guessed digit, game condition and guess are updated, and the candle feedback is displayed to student.
+Success Outcome: The student's guess is checked with secret code, candle feedback is generated for each guessed digit, game condition, past guesses and attempts remaining are updated, and the candle flame feedback is displayed to student.
 
 Main Success Scenario:
-1. Student enters 5 digit guessed code in game and displayed in real time
-2. Student submits the code via Submit button. (Invalid inputs are ignored and not written)
+1. Student enters 5 digit guessed code in game that is displayed in real time
+2. Student submits the code via Submit button. (Invalid inputs are ignored and not written. Eg. Non-digit characters, 3 digit guesses.)
 3. The system receives the guessed code.
 4. The system compares the guessed code to secret code.
-5. The system then generates candle colour feedback based on the placement and correctness of each digit (Unlit: Digit not in secret code, Yellow: Digit is in secret code but in wrong place, Orange: Digit is in secret code and in the right place)
+5. The system then generates candle colour feedback based on the placement and correctness of each digit (Unlit: Digit not in secret code, Red: Digit is in secret code but in wrong place, Orange: Digit is in secret code and in the right place.)
 6. The system records the guess and feedback.
 7. The system checks game conditions (Win, Loss, Ongoing) and updates it.
-8. The system uses feedback to display the candle colours, remaining attempts, and status to the student.
+8. The system uses feedback to display the candle colours, past guesses, remaining attempts, and game status to the student.
 
 Extensions: Student guesses the secret code correctly
 1. The system updates the game condition to WON 
 2. The system displays a winning message and displays candle colours to the student.
-3. The student can quit the game and return to break screen.
+3. The student can quit the game and return to home view to reset their results. 
 
-Student's guess is invalid 
-1. The system detects that the guess has invalid characters.
-2. The submit button is disabled until a valid guess is detected.
+Student does not guess the secret code in 10 attempts 
+1. The system updates the game condition to LOSS.
+2. The system displays a game over message and displays the candle colours to the student.
+3. The student can quit the game and return to the home view to reset their results.  
    
 ### Use Case 7
 Name: Start the Candle Game 
