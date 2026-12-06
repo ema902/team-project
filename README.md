@@ -243,7 +243,7 @@ Main Success Scenario:
 ### Entity 1 - Session
 <img width="589" height="503" alt="Screenshot 2026-11-28 at 1 28 29 PM" src="https://github.com/user-attachments/assets/e21287b3-3135-4f5d-af8f-ad1d90101652" />
 
-### Entity 2 - CandleGame, 3 - Guess, 4 - CandleGameSession + Enums for Candle Game 
+### Entity 2 - CandleGame, Entity 3 - Guess, Entity 4 - CandleGameSession + Enums for Candle Game 
 <img width="1257" height="486" alt="image" src="https://github.com/user-attachments/assets/2bf97fc8-c2eb-47f3-8d0c-d86ac750fea3" />
 
 (Add additional entities as needed.)
