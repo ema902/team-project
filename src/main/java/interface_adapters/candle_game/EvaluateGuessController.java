@@ -7,14 +7,14 @@ import use_case.evaluate_guess.EvaluateGuessInputData;
  * Controller for the Evaluate Guess use case.
  */
 public class EvaluateGuessController {
-  private final EvaluateGuessInputBoundary inputBoundary;
+  private final EvaluateGuessInputBoundary evaluateGuessInteractor;
 
   /**
    * Constructor for controller for the Evaluate Guess use case.
    */
   public EvaluateGuessController(
-      final EvaluateGuessInputBoundary inputBoundary) {
-    this.inputBoundary = inputBoundary;
+      final EvaluateGuessInputBoundary evaluateGuessInteractor) {
+    this.evaluateGuessInteractor = evaluateGuessInteractor;
   }
 
   /**
@@ -24,6 +24,6 @@ public class EvaluateGuessController {
    */
   public void execute(String guess) {
     EvaluateGuessInputData inputData = new EvaluateGuessInputData(guess);
-    inputBoundary.execute(inputData);
+    evaluateGuessInteractor.execute(inputData);
   }
 }

@@ -9,5 +9,5 @@ public interface EvaluateGuessInputBoundary {
    *
    * @param inputData is the user's input.
    */
-  void execute(EvaluateGuessInputData inputData);
+  public void execute(EvaluateGuessInputData inputData);
 }
