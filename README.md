@@ -242,7 +242,9 @@ Main Success Scenario:
 ### Entity 1 - Session
 <img width="589" height="503" alt="Screenshot 2026-11-28 at 1 28 29 PM" src="https://github.com/user-attachments/assets/e21287b3-3135-4f5d-af8f-ad1d90101652" />
 
-### Entity 2
+### Entity 2 - CandleGame, 3 - Guess, 4 - CandleGameSession + Enums for Candle Game 
+<img width="1257" height="486" alt="image" src="https://github.com/user-attachments/assets/2bf97fc8-c2eb-47f3-8d0c-d86ac750fea3" />
+
 (Add additional entities as needed.)
 ---
 ## API Usage
@@ -264,6 +266,9 @@ Adjust Timer Settings UML
 Navigate Application Views UML
 <img width="2118" height="1310" alt="menu bar uml" src="https://github.com/user-attachments/assets/7d0c0ce4-1443-4595-9714-aefb2c38ccab" />
 
+Evaluate Guess UML 
+<img width="2732" height="2048" alt="image" src="https://github.com/user-attachments/assets/e5e094ba-4f3b-4be5-8c5a-c11065a334c6" />
+
 
 ### Sequence Diagrams
 Start Timer Sequence Diagram
@@ -277,6 +282,9 @@ Adjust Timer Settings Sequence Diagram
 
 Navigate Application Views Sequence Diagram
 <img width="1319" height="452" alt="menu bar sequence" src="https://github.com/user-attachments/assets/58fdd53e-6fd7-4ce4-822f-67751f5113bf" />
+
+Evaluate Guess Sequence Diagram
+<img width="1165" height="627" alt="SequenceDiagram" src="https://github.com/user-attachments/assets/852c3389-cc63-49d2-aad2-45117c6c3e83" />
 
 ---
 ## How to Run
