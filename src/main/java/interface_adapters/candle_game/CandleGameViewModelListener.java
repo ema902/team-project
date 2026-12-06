@@ -5,6 +5,6 @@ public interface CandleGameViewModelListener {
     /**
      * The Candle Game state was updated.
      */
-    void candleGameStateChanged();
+    public void candleGameStateChanged();
 
 }

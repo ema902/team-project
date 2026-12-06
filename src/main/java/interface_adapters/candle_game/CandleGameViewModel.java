@@ -110,7 +110,7 @@ public class CandleGameViewModel {
   /**
    * Notifies when the games state has changed.
    */
-  void notifyStateChanged() {
+  public void notifyStateChanged() {
     for (CandleGameViewModelListener listener : listeners) {
       listener.candleGameStateChanged();
     }

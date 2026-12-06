@@ -9,13 +9,13 @@ public interface EvaluateGuessOutputBoundary {
    *
    * @param outputData the output data
    */
-  void prepareSuccessView(EvaluateGuessOutputData outputData);
+  public void prepareSuccessView(EvaluateGuessOutputData outputData);
 
   /**
    * Prepares the fail view for the Evaluate Guess Use Case.
    *
    * @param errorMessage the explanation of the failure
    */
-  void prepareFailView(String errorMessage);
+  public void prepareFailView(String errorMessage);
 
 }
