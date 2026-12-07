@@ -18,17 +18,10 @@ import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 import java.util.Arrays;
 import java.util.List;
-import javax.swing.BorderFactory;
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-import javax.swing.SwingConstants;
-import javax.swing.WindowConstants;
+import javax.swing.*;
+import javax.swing.text.SimpleAttributeSet;
+import javax.swing.text.StyleConstants;
+import javax.swing.text.StyledDocument;
 
 /**
  * The View for when the user first enters the game.
@@ -179,7 +172,7 @@ public class CandleGameView
   /**
    * The label displaying the inspiration quote.
    */
-  private final JLabel inspirationalQuote;
+  private final JTextPane inspirationalQuote;
   /**
    * The label displaying the inspiration quote author.
    */
@@ -227,6 +220,12 @@ public class CandleGameView
   private final JPanel mainPanel;
 
   /**
+   * Boolean parameter that stores the information of whether a quote already requested or not.
+   * So that only one quote will be requested per game.
+   */
+  private boolean quoteRequested = false;
+
+  /**
    * Constructs the Candle Game View.
    * Initializes all it's components,
    * and connects the View to the Controller
@@ -242,6 +241,7 @@ public class CandleGameView
     this.inspirationalQuoteViewModel = inspirationalQuoteViewModel;
     this.candleGameViewModel = candleGameViewModel;
     this.candleGameViewModel.addListener(this);
+    this.inspirationalQuoteViewModel.addListener(this);
     mainPanel = new JPanel();
     mainPanel.setLayout(null);
 
@@ -341,18 +341,28 @@ public class CandleGameView
     }
 
     // Inspirational Quote
-    inspirationalQuote = new JLabel("", JLabel.CENTER);
+    inspirationalQuote = new JTextPane();
     inspirationalQuote.setBounds(40, 460, 720, 40);
-    inspirationalQuote.setFont(FontManager.getWinkle(20f));
+    inspirationalQuote.setFont(FontManager.getWinkle(18f));
     inspirationalQuote.setForeground(Color.decode("#362514"));
+    inspirationalQuote.setEditable(false);
+    inspirationalQuote.setOpaque(false);
+    inspirationalQuote.setFocusable(false); // so it will not draw its own background
+
+    StyledDocument doc = inspirationalQuote.getStyledDocument(); // doc is what manages the doc
+    SimpleAttributeSet center = new SimpleAttributeSet(); // new stying parameters object
+    StyleConstants.setAlignment(center, StyleConstants.ALIGN_CENTER);
+    doc.setParagraphAttributes(0, doc.getLength(), center, false);
+    // 0 is where the styling begins, and "doc.getLength()" where it ends. "false" is not to overwrite anything
+
     inspirationalQuote.setVisible(false);
     mainPanel.add(inspirationalQuote);
-    mainPanel.setComponentZOrder(inspirationalQuote, 0);
-    mainPanel.setComponentZOrder(backGround, mainPanel.getComponentCount() - 1);
+   // mainPanel.setComponentZOrder(inspirationalQuote, 0);
+    // mainPanel.setComponentZOrder(backGround, mainPanel.getComponentCount() - 1);
 
     inspQuoteAuthor = new JLabel("", JLabel.CENTER);
-    inspQuoteAuthor.setBounds(40, 480, 720, 30);
-    inspQuoteAuthor.setFont(FontManager.getWinkle(20f));
+    inspQuoteAuthor.setBounds(40, 490, 720, 30);
+    inspQuoteAuthor.setFont(FontManager.getWinkle(18f));
     inspQuoteAuthor.setForeground(Color.decode("#362514"));
     inspQuoteAuthor.setVisible(false);
     mainPanel.add(inspQuoteAuthor);
@@ -450,6 +460,14 @@ public class CandleGameView
       }
 
     }
+
+    //clearing the API so we can request it from the start next time
+    inspirationalQuote.setText("");
+    inspQuoteAuthor.setText("");
+    inspirationalQuote.setVisible(false);
+    inspQuoteAuthor.setVisible(false);
+    quoteRequested = false;
+
     submitButton.setVisible(true);
 
   }
@@ -598,20 +616,41 @@ public class CandleGameView
 
   @Override
   public void inspirationalQuoteStateChanged() {
-    String quote = inspirationalQuoteViewModel.getQuote();
-    String author = inspirationalQuoteViewModel.getAuthor();
-    if (quote == null || quote.isEmpty()) {
-      return;
+      String quote = inspirationalQuoteViewModel.getQuote();
+      String author = inspirationalQuoteViewModel.getAuthor();
+
+      if(quote == null || quote.isEmpty()) {
+        inspirationalQuote.setVisible(false);
+        inspQuoteAuthor.setVisible(false);
+        return;
+
+      }
+
+      //cleaning
+      String formattedQuote =
+          quote.replace("\u2018", "'")
+              .replace("\u2019", "'")
+              .replaceAll("\\s+", " ").trim();
+      // u2018 left curl u2019 right curl apostrophe
+
+      int fontSize = 18;
+
+      if (quote.length() > 150){
+        fontSize = 15;
+      } if (quote.length() > 200){
+        fontSize = 13;
+      }
+      inspirationalQuote.setFont(FontManager.getWinkle(fontSize));
+
+      // so that any whitespace character will be replaced by " "
+      inspirationalQuote.setText(formattedQuote);
+      inspQuoteAuthor.setText("- " + author);
+
+      inspirationalQuote.setVisible(true);
+      inspQuoteAuthor.setVisible(true);
+
+
     }
-    inspirationalQuote.setText(quote);
-    inspQuoteAuthor.setText("- " + author);
-
-    inspirationalQuote.setVisible(true);
-    inspQuoteAuthor.setVisible(true);
-
-    mainPanel.revalidate();
-    mainPanel.repaint();
-  }
 
   /**
    * Updates the images of the flames for each candle.
@@ -672,11 +711,22 @@ public class CandleGameView
       // Handles removing button after condition is reached
       submitButton.setEnabled(false);
       submitButton.setVisible(false);
+
+      if (!quoteRequested && inspirationalQuoteController != null) {
+        quoteRequested = true;
+        inspirationalQuoteController.execute();
+      }
+
     } else if (gameCondition.equals("LOSS")) {
       message.setIcon(lossMessage);
       // Handles removing button after condition is reached
       submitButton.setEnabled(false);
       submitButton.setVisible(false);
+
+      if (!quoteRequested && inspirationalQuoteController != null) {
+        quoteRequested = true;
+        inspirationalQuoteController.execute();
+      }
     } else {
       message.setIcon(null);
       submitButton.setEnabled(true);
