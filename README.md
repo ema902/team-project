@@ -38,7 +38,7 @@ As a student playing the break game, I want to receive feedback on my submitted 
 ### User Story 7 - Miray:
 As a student, I want to play a game during my break so that I can wind down and relax after my study session. 
 
-### User Story 7 - Miray:
+### User Story 8 - Miray:
 As a student, I want to receive inspirational quotes after each game session to get my head together.  
 
 ### User Story 9 - Sophia:
@@ -211,9 +211,36 @@ Extensions:
 - If Break Timer is not active then the program does not let users access the game.
 - If Student clicks the quit button, program marks Game Condition as “QUIT” and student returns to the focus page
 - If Student clicks the instructions button, the program shows instructions in a pop up screen.
-- If Break Timer runs out before the end of the game, student gets back to the focus page 
+- If Break Timer runs out before the end of the game, student gets back to the focus page
 
-### Use Case 8  
+### Use Case 8
+
+Name: Display an Inspirational Quote After a Game Session
+
+Primary Actor: Student
+
+Preconditions: A Candle Game session has ended.
+
+Trigger: The game condition changes to “WON” or “LOSS”.
+
+Success Outcome: The system displays an inspirational quote and its author on the game page right after the game session ends sure to student winning or losing the game.
+
+Main Success Scenario:
+
+1. Student finishes a game session by winning or losing.
+2. The system detects that the game condition is “WON” or “LOSS”.
+3. Then it hides the submit button,
+4. Requests a random inspirational quote from the API, an inspirational quote and its author
+5. Finally application displays displays the quote and author on the game page, where submit button used to be at.
+
+Extensions:
+
+- If the API request fails, the system does not display a retrieved quote, and displays a fallback quote instead.
+- If the quote has special characters and spaces, Program formats it before displaying it.
+- If the quote is too long, the system adjusts its display to fit the game page.
+- Application retrieves only one inspirational quote per game session.
+
+### Use Case 9  
 Name: Studying flashcards
 
 Primary Actor: Student 
@@ -250,8 +277,12 @@ Main Success Scenario:
 ---
 ## API Usage
 **API Name:**
-**Documentation:** [Link]
+Quotes API (API Ninjas)
+**Documentation:** 
+- https://api-ninjas.com/api/quotes#v2-quotes
 **How it is used in the program:**
+- The API is used to retrieve inspirational quotes right after a game session, whether the player wins or loses.
+- The system displays the retrieved quote and its author on the game page to motivate and inspire the student.
 ---
 ## Design Diagrams
 ### UML Class Diagram
@@ -269,6 +300,9 @@ Navigate Application Views UML
 
 Evaluate Guess UML 
 <img width="2732" height="2048" alt="image" src="https://github.com/user-attachments/assets/e5e094ba-4f3b-4be5-8c5a-c11065a334c6" />
+
+Candle Game UML 
+<im
 
 Flashcard Generator UML
 <img width="2972" height="1467" alt="UMLDiagram_proj" src="https://github.com/user-attachments/assets/feb9abb4-81ed-446d-baae-af521ccb6b5a" />
