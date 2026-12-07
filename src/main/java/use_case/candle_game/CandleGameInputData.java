@@ -1,4 +1,6 @@
-package use_case.CandleGame;
+package use_case.candle_game;
+
+// might need to delete it if no extra feature is added.
 
 public class CandleGameInputData {
     // I guess it is not necessary right now
