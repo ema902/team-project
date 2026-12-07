@@ -16,92 +16,95 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 
 public class FlashcardDAO implements FlashcardDataAccessInterface {
-    private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
-    private final Path folder = Path.of("flashcard_decks");
+  private final Gson gson = new GsonBuilder().setPrettyPrinting().create();
+  private final Path folder = Path.of("flashcard_decks");
 
-    /**
-     * Saves Deck into a new json file named based off how many Decks have been created already.
-     * @param deck Entity Deck that is being saved
-     */
-    @Override
-    public void saveDeck(Deck deck) {
-        try {
-            Files.createDirectories(folder);
-            String title = "Flashcard Deck" + nextDeckNumber();
+  /**
+   * Saves Deck into a new json file named based off how many Decks have been created already.
+   *
+   * @param deck Entity Deck that is being saved
+   */
+  @Override
+  public void saveDeck(Deck deck) {
+    try {
+      Files.createDirectories(folder);
+      String title = "Flashcard Deck" + nextDeckNumber();
 
-            JsonObject deckJson = new JsonObject();
-            deckJson.addProperty("title", title);
-            deck.setTitle(title);
-            JsonArray cardsJson = new JsonArray();
+      JsonObject deckJson = new JsonObject();
+      deckJson.addProperty("title", title);
+      deck.setTitle(title);
+      JsonArray cardsJson = new JsonArray();
 
-            for(Card card : deck.getFlashcardDeck() ){
-                // Add each card to the deck
-                JsonObject cardJson = new JsonObject();
-                cardJson.addProperty("question", card.getQuestion());
-                cardJson.addProperty("answer", card.getAnswer());
+      for (Card card : deck.getFlashcardDeck()) {
+        // Add each card to the deck
+        JsonObject cardJson = new JsonObject();
+        cardJson.addProperty("question", card.getQuestion());
+        cardJson.addProperty("answer", card.getAnswer());
 
-                cardsJson.add(cardJson);
-            }
-            deckJson.add("cards", cardsJson);
+        cardsJson.add(cardJson);
+      }
+      deckJson.add("cards", cardsJson);
 
-            Path file = folder.resolve(title + ".json");
-            try(Writer writer = Files.newBufferedWriter(file)) {
-                gson.toJson(deckJson, writer); // writes everything to the file
-            }
+      Path file = folder.resolve(title + ".json");
+      try (Writer writer = Files.newBufferedWriter(file)) {
+        gson.toJson(deckJson, writer); // writes everything to the file
+      }
 
-        } catch (IOException e) {
-            throw new IllegalStateException("Failed to save deck", e);
-        }
-
+    } catch (IOException e) {
+      throw new IllegalStateException("Failed to save deck", e);
     }
 
-    /**
-     * Loads Deck mapped to deckId's JSON file and creates a Deck object.
-     * @param deckId the flashcard deck number
-     * @return the Entity Deck mapped to deckId
-     */
-    @Override
-    public Deck loadDeck(String deckId) throws IllegalStateException {
-        Path file = folder.resolve(deckId + ".json");
+  }
 
-        try (Reader reader = Files.newBufferedReader(file)) {
-            JsonObject deckJson = JsonParser.parseReader(reader).getAsJsonObject();
+  /**
+   * Loads Deck mapped to deckId's JSON file and creates a Deck object.
+   *
+   * @param deckId the flashcard deck number
+   * @return the Entity Deck mapped to deckId
+   */
+  @Override
+  public Deck loadDeck(String deckId) throws IllegalStateException {
+    Path file = folder.resolve(deckId + ".json");
 
-            String title = deckJson.get("title").getAsString();
+    try (Reader reader = Files.newBufferedReader(file)) {
+      JsonObject deckJson = JsonParser.parseReader(reader).getAsJsonObject();
 
-            JsonArray cardsJson = deckJson.getAsJsonArray("cards");
+      String title = deckJson.get("title").getAsString();
 
-            ArrayList<Card> cards = new ArrayList<>();
+      JsonArray cardsJson = deckJson.getAsJsonArray("cards");
 
-            for (int i =0; i < cardsJson.size(); i++){
-                JsonObject jsonCard = cardsJson.get(i).getAsJsonObject();
-                String question = jsonCard.get("question").getAsString();
-                String answer = jsonCard.get("answer").getAsString();
-                Card card = new Card(question,answer);
-                cards.add(card);
+      ArrayList<Card> cards = new ArrayList<>();
 
-            }
-            Deck deck = new Deck(title, cards);
-            return deck;
+      for (int i = 0; i < cardsJson.size(); i++) {
+        JsonObject jsonCard = cardsJson.get(i).getAsJsonObject();
+        String question = jsonCard.get("question").getAsString();
+        String answer = jsonCard.get("answer").getAsString();
+        Card card = new Card(question, answer);
+        cards.add(card);
 
-        } catch (IOException e) {
-            throw new IllegalStateException("Could not read file", e);
-        }
+      }
+      Deck deck = new Deck(title, cards);
+      return deck;
+
+    } catch (IOException e) {
+      throw new IllegalStateException("Could not read file", e);
     }
+  }
 
-    /**
-     * Checks existing JSON files and returns the first available deck number
-     * @return the next available deck number
-     */
-    private int nextDeckNumber() {
-        int number = 1;
+  /**
+   * Checks existing JSON files and returns the first available deck number
+   *
+   * @return the next available deck number
+   */
+  private int nextDeckNumber() {
+    int number = 1;
 
-        while (Files.exists(folder.resolve("Flashcard Deck" + number + ".json"))) {
-            number++;
-        }
-        return number;
-
+    while (Files.exists(folder.resolve("Flashcard Deck" + number + ".json"))) {
+      number++;
     }
+    return number;
+
+  }
 
 }
 
