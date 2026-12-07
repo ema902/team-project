@@ -18,8 +18,8 @@ public class ViewManager implements ViewManagerModelListener {
   /**
    * Constructs a ViewManager.
    *
-   * @param views the panel containing the application's views
-   * @param cardLayout the layout used to switch between views
+   * @param views            the panel containing the application's views
+   * @param cardLayout       the layout used to switch between views
    * @param viewManagerModel the model that stores the name of the current view
    */
   public ViewManager(JPanel views, CardLayout cardLayout, ViewManagerModel viewManagerModel) {
