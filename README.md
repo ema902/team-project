@@ -303,7 +303,7 @@ Evaluate Guess UML
 <img width="2732" height="2048" alt="image" src="https://github.com/user-attachments/assets/e5e094ba-4f3b-4be5-8c5a-c11065a334c6" />
 
 Candle Game UML 
-<img width="1236" height="424" alt="Screenshot 2026-12-07 at 2 38 46 PM" src="https://github.com/user-attachments/assets/613d76d5-3678-42f7-ba9c-b6f39361fd2c" />
+<img width="866" height="628" alt="Screenshot 2026-12-07 at 2 41 32 PM" src="https://github.com/user-attachments/assets/c15230cc-9231-419f-8cc5-eab0f5f9d359" />
 
 Inspirational Quotes UML
 <img width="1230" height="431" alt="Screenshot 2026-12-07 at 2 39 52 PM" src="https://github.com/user-attachments/assets/c7ad5fdc-e491-47d9-8738-5d1090286281" />
