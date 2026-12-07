@@ -1,6 +1,5 @@
 package use_case.update_timer_settings;
 
-
 /**
  * Output Data for the Update Timer Settings Use Case.
  */

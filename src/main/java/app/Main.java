@@ -19,7 +19,7 @@ public class Main {
     JFrame application = appBuilder
         .addTimerSettingsView()
         .addHomeView()
-        .addFSView()
+        .addFlashcardStudyingView()
         .addGameView()
         .addNavigationBar()
         .addUpdateTimerSettingsUseCase()
@@ -28,7 +28,7 @@ public class Main {
         .addCancelTimerUseCase()
         .addSwitchViewUseCase()
         .addFlashcardGenerator()
-        .addFSUseCase()
+        .addFlashcardStudyingUseCase()
         .addFlashcardGeneratorUseCase()
         .addGameUseCase()
         .addInspirationalQuoteUseCase()

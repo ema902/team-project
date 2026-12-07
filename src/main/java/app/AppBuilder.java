@@ -9,10 +9,7 @@ import interface_adapters.InspirationalQuote.InspirationalQuoteViewModel;
 import interface_adapters.ViewManagerModel;
 import interface_adapters.cancel_timer.CancelTimerController;
 import interface_adapters.cancel_timer.CancelTimerPresenter;
-import interface_adapters.candle_game.CandleGameController;
-import interface_adapters.candle_game.CandleGamePresenter;
-import interface_adapters.candle_game.EvaluateGuessController;
-import interface_adapters.candle_game.EvaluateGuessPresenter;
+import interface_adapters.candle_game.*;
 import interface_adapters.flashcard_generator.FlashcardGeneratorController;
 import interface_adapters.flashcard_generator.FlashcardGeneratorPresenter;
 import interface_adapters.flashcard_generator.FlashcardGeneratorViewModel;
@@ -36,6 +33,9 @@ import use_case.cancel_timer.CancelTimerOutputBoundary;
 import use_case.candle_game.CandleGameInputBoundary;
 import use_case.candle_game.CandleGameInteractor;
 import use_case.candle_game.CandleGameOutputBoundary;
+import use_case.evaluate_guess.EvaluateGuessInputBoundary;
+import use_case.evaluate_guess.EvaluateGuessInteractor;
+import use_case.evaluate_guess.EvaluateGuessOutputBoundary;
 import use_case.flashcard_generator.FlashcardGeneratorInputBoundary;
 import use_case.flashcard_generator.FlashcardGeneratorInteractor;
 import use_case.flashcard_generator.FlashcardGeneratorOutputBoundary;
@@ -45,9 +45,6 @@ import use_case.flashcard_studying.FlashcardStudyingOutputBoundary;
 import use_case.inspirational_quote.InspirationalQuoteInputBoundary;
 import use_case.inspirational_quote.InspirationalQuoteInteractor;
 import use_case.inspirational_quote.InspirationalQuoteOutputBoundary;
-import use_case.evaluate_guess.EvaluateGuessInputBoundary;
-import use_case.evaluate_guess.EvaluateGuessInteractor;
-import use_case.evaluate_guess.EvaluateGuessOutputBoundary;
 import use_case.menu_bar.SwitchViewInputBoundary;
 import use_case.menu_bar.SwitchViewInteractor;
 import use_case.menu_bar.SwitchViewOutputBoundary;
@@ -61,8 +58,6 @@ import use_case.update_timer_settings.UpdateTimerSettingsInputBoundary;
 import use_case.update_timer_settings.UpdateTimerSettingsInteractor;
 import use_case.update_timer_settings.UpdateTimerSettingsOutputBoundary;
 import view.*;
-import interface_adapters.candle_game.CandleGameViewModel;
-
 import javax.swing.*;
 import java.awt.*;
 
@@ -70,272 +65,306 @@ import java.awt.*;
  * Builds and initializes the application by creating its views and use cases.
  */
 public class AppBuilder {
-    private final JPanel cardPanel = new JPanel();
-    private final CardLayout cardLayout = new CardLayout();
-    final TimerSessionFactory sessionFactory = new TimerSessionFactory();
-    final ViewManagerModel viewManagerModel = new ViewManagerModel();
-    ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
+  final TimerSessionFactory sessionFactory = new TimerSessionFactory();
+  final ViewManagerModel viewManagerModel = new ViewManagerModel();
+  final InMemoryTimerDataAccess timerDataAccess = new InMemoryTimerDataAccess(sessionFactory);
+  final CandleGameSession candleGameSession = new CandleGameSession();
+  private final JPanel cardPanel = new JPanel();
+  private final CardLayout cardLayout = new CardLayout();
+  ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
+  private TimerSettingsView timerSettingsView;
+  private TimerSettingsViewModel timerSettingsViewModel;
+  private HomeView homeView;
+  private HomeViewModel homeViewModel;
+  private NavigationBarViewModel navigationBarViewModel;
+  private NavigationBarPanel navigationBarPanel;
+  private FlashcardStudyingView flashcardStudyingView;
+  private FlashcardStudyingViewModel flashcardStudyingViewModel;
+  private FlashcardGeneratorView flashcardGeneratorView;
+  private FlashcardGeneratorViewModel flashcardGeneratorViewModel;
+  private StringBuilder secretCode;
+  private CandleGameViewModel candleGameViewModel;
+  private CandleGameView candleGameView;
+  private InspirationalQuoteViewModel inspirationalQuoteViewModel;
+
+  /**
+   * Constructs an AppBuilder and initializes the card panel's layout.
+   */
+  public AppBuilder() {
+    cardPanel.setLayout(cardLayout);
+  }
+
+  /**
+   * Adds the Update Timer Settings View to the application.
+   * The timer settings view is displayed in a separate popup window
+   * rather than being added to the card panel.
+   *
+   * @return this builder
+   */
+  public AppBuilder addTimerSettingsView() {
+    // We do not add this to the cardPanel because it is a separate popup JFrame
+    timerSettingsViewModel = new TimerSettingsViewModel();
+    timerSettingsView = new TimerSettingsView(timerSettingsViewModel);
+    return this;
+  }
+
+  /**
+   * Adds the Home View to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addHomeView() {
+    homeViewModel = new HomeViewModel();
+    homeView = new HomeView(homeViewModel);
+    cardPanel.add(homeView, ViewNames.HOME);
+    return this;
+  }
+
+  /**
+   * Adds the Flashcard Studying View to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addFlashcardStudyingView() {
+    flashcardStudyingViewModel = new FlashcardStudyingViewModel();
+    flashcardStudyingView = new FlashcardStudyingView(viewManagerModel,
+        flashcardStudyingViewModel, homeViewModel);
+    cardPanel.add(flashcardStudyingView, ViewNames.STUDY_FLASHCARDS);
+    return this;
+  }
+
+  /**
+   * Adds the Game View to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addGameView() {
+    candleGameViewModel = new CandleGameViewModel();
+    inspirationalQuoteViewModel = new InspirationalQuoteViewModel();
+    candleGameView = new CandleGameView(
+        candleGameViewModel, homeViewModel, inspirationalQuoteViewModel);
+    cardPanel.add(candleGameView.getMainPanel(), ViewNames.GAME);
+    return this;
+  }
+
+  /**
+   * Adds flashcard studying use case to AppBuilder.
+   */
+  public AppBuilder addFlashcardStudyingUseCase() {
+    // Initialize presenter and DAO
+    final FlashcardStudyingOutputBoundary presenter = new FlashcardStudyingPresenter(
+        flashcardStudyingViewModel);
+
+    FlashcardDataAccessInterface dao = new FlashcardDao();
+
+    // Initialize Interactor
+    final FlashcardStudyingInputBoundary interactor = new
+        FlashcardStudyingInteractor(presenter, dao);
+
+    // Initialize controller
+    final FlashcardStudyingController controller = new FlashcardStudyingController(interactor);
+
+    // Set Controller for View
+    flashcardStudyingView.setController(controller);
+
+    return this;
+  }
+
+  /**
+   * Adds the navigation bar to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addNavigationBar() {
+    navigationBarViewModel = new NavigationBarViewModel();
+    navigationBarPanel = new NavigationBarPanel(navigationBarViewModel);
+    return this;
+  }
+
+  /**
+   * Adds the Open Settings Use Case to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addOpenSettingsUseCase() {
+    final OpenSettingsOutputBoundary openSettingsPresenter = new
+        OpenSettingsPresenter(timerSettingsViewModel);
+    final OpenSettingsInputBoundary openSettingsInteractor = new
+        OpenSettingsInteractor(openSettingsPresenter);
+
+    OpenSettingsController controller = new OpenSettingsController(openSettingsInteractor);
+    homeView.setSettingsController(controller);
+    return this;
+  }
+
+  /**
+   * Adds the Update Timer Settings Use Case to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addUpdateTimerSettingsUseCase() {
+    final UpdateTimerSettingsOutputBoundary saveSessionPresenter =
+        new UpdateTimerSettingsPresenter(timerSettingsViewModel, homeViewModel);
+    final UpdateTimerSettingsInputBoundary saveSessionInteractor =
+        new UpdateTimerSettingsInteractor(saveSessionPresenter,
+            timerDataAccess, sessionFactory);
+
+    UpdateTimerSettingsController controller = new
+        UpdateTimerSettingsController(saveSessionInteractor);
+    timerSettingsView.setController(controller);
+    return this;
+  }
+
+  /**
+   * Adds the Start Timer Use Case to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addStartTimerUseCase() {
+    final StartTimerOutputBoundary startTimerPresenter = new
+        StartTimerPresenter(homeViewModel, navigationBarViewModel);
+    final StartTimerInputBoundary startTimerInteractor = new
+        StartTimerInteractor(startTimerPresenter, timerDataAccess);
+
+    StartTimerController startTimerController = new StartTimerController(startTimerInteractor);
+    homeView.setStartTimerController(startTimerController);
+    return this;
+  }
+
+  /**
+   * Adds the Cancel Timer Use Case to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addCancelTimerUseCase() {
+    final CancelTimerOutputBoundary cancelTimerPresenter = new
+        CancelTimerPresenter(homeViewModel, navigationBarViewModel);
+    final CancelTimerInputBoundary cancelTimerInteractor = new
+        CancelTimerInteractor(cancelTimerPresenter, timerDataAccess);
+
+    CancelTimerController cancelTimerController = new CancelTimerController(cancelTimerInteractor);
+    homeView.setCancelTimerController(cancelTimerController);
+    return this;
+  }
+
+  /**
+   * Adds the Switch View Use Case (for the menu bar) to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addSwitchViewUseCase() {
+    final SwitchViewOutputBoundary switchViewPresenter = new
+        SwitchViewPresenter(navigationBarViewModel, viewManagerModel);
+    final SwitchViewInputBoundary switchViewInteractor = new
+        SwitchViewInteractor(switchViewPresenter);
+
+    SwitchViewController switchViewController = new SwitchViewController(switchViewInteractor);
+    navigationBarPanel.setSwitchViewController(switchViewController);
+    return this;
+  }
+
+  /**
+   * Adds the FlashcardGeneratorView to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addFlashcardGenerator() {
+    flashcardGeneratorViewModel = new FlashcardGeneratorViewModel();
+    flashcardGeneratorView = new FlashcardGeneratorView(flashcardGeneratorViewModel, homeViewModel);
 
 
-    final InMemoryTimerDataAccess timerDataAccess = new InMemoryTimerDataAccess(sessionFactory);
+    // Add view to card layout
+    cardPanel.add(flashcardGeneratorView, ViewNames.MAKE_FLASHCARDS);
+    return this;
 
-    private TimerSettingsView timerSettingsView;
-    private TimerSettingsViewModel timerSettingsViewModel;
-    private HomeView homeView;
-    private HomeViewModel homeViewModel;
+  }
 
-    private NavigationBarViewModel navigationBarViewModel;
-    private NavigationBarPanel navigationBarPanel;
+  /**
+   * Adds flashcard generator use case to AppBuilder.
+   */
+  public AppBuilder addFlashcardGeneratorUseCase() {
+    // Initialize presenter and DAO
+    final FlashcardGeneratorOutputBoundary presenter = new FlashcardGeneratorPresenter(
+        flashcardGeneratorViewModel,
+        viewManagerModel, navigationBarViewModel,
+        flashcardStudyingViewModel);
 
-    private FlashcardStudyingView flashcardStudyingView;
-    private FlashcardStudyingViewModel flashcardStudyingViewModel;
+    FlashcardDataAccessInterface dao = new FlashcardDao();
 
-    private FlashcardGeneratorView flashcardGeneratorView;
-    private FlashcardGeneratorViewModel flashcardGeneratorViewModel;
+    // Initialize Interactor
+    final FlashcardGeneratorInputBoundary interactor = new
+        FlashcardGeneratorInteractor(dao, presenter);
 
-    private StringBuilder secretCode;
-    private CandleGameViewModel candleGameViewModel;
-    private CandleGameView candleGameView;
-    final CandleGameSession candleGameSession = new CandleGameSession();
+    // Initialize controller
+    final FlashcardGeneratorController controller = new FlashcardGeneratorController(interactor);
 
-    private InspirationalQuoteViewModel inspirationalQuoteViewModel;
-
-    public AppBuilder() {
-        cardPanel.setLayout(cardLayout);
-    }
-
-    /**
-     * Adds the Update Timer Settings View to the application.
-     * The timer settings view is displayed in a separate popup window rather than being added to the card panel.
-     * @return this builder
-     */
-    public AppBuilder addTimerSettingsView() {
-        // We do not add this to the cardPanel because it is a separate popup JFrame
-        timerSettingsViewModel = new TimerSettingsViewModel();
-        timerSettingsView = new TimerSettingsView(timerSettingsViewModel);
-        return this;
-    }
-
-    /**
-     * Adds the Home View to the application.
-     * @return this builder
-     */
-    public AppBuilder addHomeView() {
-        homeViewModel = new HomeViewModel();
-        homeView = new HomeView(homeViewModel);
-        cardPanel.add(homeView, ViewNames.HOME);
-        return this;
-    }
-
-    /**
-     * Adds the Flashcard Studying View to the application.
-     * @return this builder
-     */
-    public AppBuilder addFSView() {
-        flashcardStudyingViewModel = new FlashcardStudyingViewModel();
-        flashcardStudyingView = new FlashcardStudyingView(viewManagerModel, flashcardStudyingViewModel, homeViewModel);
-        cardPanel.add(flashcardStudyingView, ViewNames.STUDY_FLASHCARDS);
-        return this;
-    }
-
-    /**
-     * Adds the Game View to the application.
-     * @return this builder
-     */
-    public AppBuilder addGameView() {
-        candleGameViewModel = new CandleGameViewModel();
-        inspirationalQuoteViewModel = new InspirationalQuoteViewModel();
-        candleGameView = new CandleGameView(candleGameViewModel, homeViewModel, inspirationalQuoteViewModel);
-        cardPanel.add(candleGameView.getMainPanel(), ViewNames.GAME);
-        return this;
-    }
-
-    /**
-     * Adds flashcard studying use case to AppBuilder
-     */
-    public AppBuilder addFSUseCase(){
-        // Initialize presenter and DAO
-        final FlashcardStudyingOutputBoundary presenter = new FlashcardStudyingPresenter(
-                flashcardStudyingViewModel);
-
-        FlashcardDataAccessInterface DAO = new FlashcardDao();
-
-        // Initialize Interactor
-        final FlashcardStudyingInputBoundary interactor = new FlashcardStudyingInteractor(presenter, DAO);
-
-        // Initialize controller
-        final FlashcardStudyingController controller = new FlashcardStudyingController(interactor);
-
-        // Set Controller for View
-        flashcardStudyingView.setController(controller);
-
-        return this;
-    }
-
-    public AppBuilder addNavigationBar() {
-        navigationBarViewModel = new NavigationBarViewModel();
-        navigationBarPanel = new NavigationBarPanel(navigationBarViewModel);
-        return this;
-    }
-
-    /**
-     * Adds the Open Settings Use Case to the application.
-     * @return this builder
-     */
-    public AppBuilder addOpenSettingsUseCase() {
-        final OpenSettingsOutputBoundary openSettingsPresenter = new OpenSettingsPresenter(timerSettingsViewModel);
-        final OpenSettingsInputBoundary openSettingsInteractor = new OpenSettingsInteractor(openSettingsPresenter);
-
-        OpenSettingsController controller = new OpenSettingsController(openSettingsInteractor);
-        homeView.setSettingsController(controller);
-        return this;
-    }
-
-    /**
-     * Adds the Update Timer Settings Use Case to the application.
-     * @return this builder
-     */
-    public AppBuilder addUpdateTimerSettingsUseCase() {
-        final UpdateTimerSettingsOutputBoundary saveSessionPresenter = new UpdateTimerSettingsPresenter(timerSettingsViewModel, homeViewModel);
-        final UpdateTimerSettingsInputBoundary saveSessionInteractor = new UpdateTimerSettingsInteractor(
-                saveSessionPresenter, timerDataAccess, sessionFactory);
-
-        UpdateTimerSettingsController controller = new UpdateTimerSettingsController(saveSessionInteractor);
-        timerSettingsView.setController(controller);
-        return this;
-    }
-
-    /**
-     * Adds the Start Timer Use Case to the application.
-     * @return this builder
-     */
-    public AppBuilder addStartTimerUseCase() {
-        final StartTimerOutputBoundary startTimerPresenter = new StartTimerPresenter(homeViewModel, navigationBarViewModel);
-        final StartTimerInputBoundary startTimerInteractor = new StartTimerInteractor(startTimerPresenter, timerDataAccess);
-
-        StartTimerController startTimerController = new StartTimerController(startTimerInteractor);
-        homeView.setStartTimerController(startTimerController);
-        return this;
-    }
-
-    /**
-     * Adds the Cancel Timer Use Case to the application.
-     * @return this builder
-     */
-    public AppBuilder addCancelTimerUseCase() {
-        final CancelTimerOutputBoundary cancelTimerPresenter = new CancelTimerPresenter(homeViewModel, navigationBarViewModel);
-        final CancelTimerInputBoundary cancelTimerInteractor = new CancelTimerInteractor(cancelTimerPresenter, timerDataAccess);
-
-        CancelTimerController cancelTimerController = new CancelTimerController(cancelTimerInteractor);
-        homeView.setCancelTimerController(cancelTimerController);
-        return this;
-    }
-
-    /**
-     * Adds the Switch View Use Case (for the menu bar) to the application.
-     * @return this builder
-     */
-    public AppBuilder addSwitchViewUseCase() {
-        final SwitchViewOutputBoundary switchViewPresenter = new SwitchViewPresenter(navigationBarViewModel, viewManagerModel);
-        final SwitchViewInputBoundary switchViewInteractor = new SwitchViewInteractor(switchViewPresenter);
-
-        SwitchViewController switchViewController = new SwitchViewController(switchViewInteractor);
-        navigationBarPanel.setSwitchViewController(switchViewController);
-        return this;
-    }
-
-    /**
-     * Adds the FlashcardGeneratorView to the application
-     * @return this builder
-     */
-    public AppBuilder addFlashcardGenerator(){
-        flashcardGeneratorViewModel = new FlashcardGeneratorViewModel();
-        flashcardGeneratorView = new FlashcardGeneratorView(flashcardGeneratorViewModel, homeViewModel);
+    // Set Controller for View
+    flashcardGeneratorView.setController(controller);
 
 
-        // Add view to card layout
-        cardPanel.add(flashcardGeneratorView,ViewNames.MAKE_FLASHCARDS);
-        return this;
+    return this;
+  }
 
-    }
+  /**
+   * Adds the Candle Game use case to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addGameUseCase() {
 
-    /**
-     * Adds flashcard generator use case to AppBuilder
-     */
-    public AppBuilder addFlashcardGeneratorUseCase(){
-        // Initialize presenter and DAO
-        final FlashcardGeneratorOutputBoundary presenter = new FlashcardGeneratorPresenter(
-                flashcardGeneratorViewModel
-                ,viewManagerModel, navigationBarViewModel,
-                flashcardStudyingViewModel);
-
-        FlashcardDataAccessInterface DAO = new FlashcardDao();
-
-        // Initialize Interactor
-        final FlashcardGeneratorInputBoundary interactor = new FlashcardGeneratorInteractor(DAO, presenter);
-
-        // Initialize controller
-        final FlashcardGeneratorController controller = new FlashcardGeneratorController(interactor);
-
-        // Set Controller for View
-        flashcardGeneratorView.setController(controller);
+    final CandleGameOutputBoundary candleGamePresenter = new
+        CandleGamePresenter(viewManagerModel,
+        navigationBarViewModel, candleGameViewModel); // candleGameViewModel
+    final CandleGameInputBoundary candleGameInteractor =
+        new CandleGameInteractor(candleGameSession, new RandomSecretCodeGen(), candleGamePresenter);
 
 
-        return this;
-    }
+    final EvaluateGuessOutputBoundary evaluateGuessOutputPresenter =
+        new EvaluateGuessPresenter(candleGameViewModel);
 
-    /**
-     * Adds the Candle Game use case to the application.
-     * @return this builder
-     */
-    public AppBuilder addGameUseCase() {
+    final EvaluateGuessInputBoundary evaluateGuessInteractor =
+        new EvaluateGuessInteractor(evaluateGuessOutputPresenter, candleGameSession);
 
-        final CandleGameOutputBoundary candleGamePresenter = new CandleGamePresenter(viewManagerModel, navigationBarViewModel, candleGameViewModel); //candleGameViewModel
-        final CandleGameInputBoundary candleGameInteractor =
-                new CandleGameInteractor(candleGameSession, new RandomSecretCodeGen(), candleGamePresenter);
+    CandleGameController candleGameController = new CandleGameController(candleGameInteractor);
+    EvaluateGuessController evaluateGuessController = new
+        EvaluateGuessController(evaluateGuessInteractor);
 
+    candleGameView.setCandleGameController(candleGameController);
+    candleGameView.setEvaluateGuessController(evaluateGuessController);
 
-        final EvaluateGuessOutputBoundary evaluateGuessOutputPresenter =
-                new EvaluateGuessPresenter(candleGameViewModel);
+    return this;
+  }
 
-        final EvaluateGuessInputBoundary evaluateGuessInteractor =
-                new EvaluateGuessInteractor(evaluateGuessOutputPresenter, candleGameSession);
+  /**
+   * Adds the Inspirational Quote use case to the application.
+   *
+   * @return this builder
+   */
+  public AppBuilder addInspirationalQuoteUseCase() {
 
-        CandleGameController candleGameController = new CandleGameController(candleGameInteractor);
-        EvaluateGuessController evaluateGuessController = new EvaluateGuessController(evaluateGuessInteractor);
+    final InspirationalQuoteOutputBoundary inspirationalQuotePresenter = new
+        InspirationalQuotePresenter(inspirationalQuoteViewModel);
+    final InspirationalQuoteInputBoundary inspirationalQuoteInteractor = new
+        InspirationalQuoteInteractor(new InspirationalQuotesDataAccess(),
+        inspirationalQuotePresenter);
 
-        candleGameView.setCandleGameController(candleGameController);
-        candleGameView.setEvaluateGuessController(evaluateGuessController);
+    InspirationalQuoteController inspirationalQuoteController = new
+        InspirationalQuoteController(inspirationalQuoteInteractor);
 
-        return this;
-    }
+    candleGameView.setInspirationalQuoteController(inspirationalQuoteController);
 
-    /**
-     * Adds the Inspirational Quote use case to the application.
-     * @return this builder
-     */
-    public AppBuilder addInspirationalQuoteUseCase() {
+    return this;
+  }
 
-        final InspirationalQuoteOutputBoundary inspirationalQuotePresenter = new InspirationalQuotePresenter(inspirationalQuoteViewModel);
-        final InspirationalQuoteInputBoundary inspirationalQuoteInteractor = new InspirationalQuoteInteractor(
-                new InspirationalQuotesDataAccess(),
-                inspirationalQuotePresenter);
-
-        InspirationalQuoteController inspirationalQuoteController = new InspirationalQuoteController(inspirationalQuoteInteractor);
-
-        candleGameView.setInspirationalQuoteController(inspirationalQuoteController);
-
-        return this;
-    }
-
-    /**
-     * Builds the main application window
-     * @return the JFrame application
-     */
-    public JFrame build() {
-        final JFrame application = new JFrame();
-        application.setSize(new Dimension(800, 600));
-        application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+  /**
+   * Builds the main application window.
+   *
+   * @return the JFrame application
+   */
+  public JFrame build() {
+    final JFrame application = new JFrame();
+    application.setSize(new Dimension(800, 600));
+    application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
     application.setLayout(new BorderLayout());
     application.add(navigationBarPanel, BorderLayout.NORTH);
@@ -347,6 +376,6 @@ public class AppBuilder {
     viewManagerModel.setState(ViewNames.HOME);
     viewManagerModel.notifyViewChanged();
 
-        return application;
-    }
+    return application;
+  }
 }

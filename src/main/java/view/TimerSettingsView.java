@@ -178,7 +178,7 @@ public class TimerSettingsView extends JPanel implements TimerSettingsViewModelL
     slider.setMajorTickSpacing(5);
     slider.setPaintTicks(true);
     slider.setPaintLabels(true);
-    slider.setSnapToTicks(false); // TODO: Change later
+    slider.setSnapToTicks(false);
     slider.setUI(new CustomSlider(slider));
     return slider;
   }
