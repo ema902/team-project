@@ -302,7 +302,10 @@ Evaluate Guess UML
 <img width="2732" height="2048" alt="image" src="https://github.com/user-attachments/assets/e5e094ba-4f3b-4be5-8c5a-c11065a334c6" />
 
 Candle Game UML 
-<im
+<img width="2732" height="2048" alt="image" src ="https://github.com/user-attachments/files/35990783/CandleGameUML.pdf"/>
+
+Inspirational Quotes UML
+<img width="2732" height="2048" alt="image" src ="https://github.com/user-attachments/files/35990804/InspirationalQuotesUMLDiagram.pdf" />
 
 Flashcard Generator UML
 <img width="2972" height="1467" alt="UMLDiagram_proj" src="https://github.com/user-attachments/assets/feb9abb4-81ed-446d-baae-af521ccb6b5a" />
