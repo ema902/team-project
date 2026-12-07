@@ -1,3 +1,4 @@
+<img width="1236" height="424" alt="Screenshot 2026-12-07 at 2 38 46 PM" src="https://github.com/user-attachments/assets/8a106b5d-7538-4a3e-a881-743e166be10c" />
 # Team Project
 # Paw-modoro
 ## Team Information
@@ -302,10 +303,10 @@ Evaluate Guess UML
 <img width="2732" height="2048" alt="image" src="https://github.com/user-attachments/assets/e5e094ba-4f3b-4be5-8c5a-c11065a334c6" />
 
 Candle Game UML 
-<img width="2732" height="2048" alt="image" src ="https://github.com/user-attachments/files/35990783/CandleGameUML.pdf"/>
+<img width="1236" height="424" alt="Screenshot 2026-12-07 at 2 38 46 PM" src="https://github.com/user-attachments/assets/613d76d5-3678-42f7-ba9c-b6f39361fd2c" />
 
 Inspirational Quotes UML
-<img width="2732" height="2048" alt="image" src ="https://github.com/user-attachments/files/35990804/InspirationalQuotesUMLDiagram.pdf" />
+<img width="1230" height="431" alt="Screenshot 2026-12-07 at 2 39 52 PM" src="https://github.com/user-attachments/assets/c7ad5fdc-e491-47d9-8738-5d1090286281" />
 
 Flashcard Generator UML
 <img width="2972" height="1467" alt="UMLDiagram_proj" src="https://github.com/user-attachments/assets/feb9abb4-81ed-446d-baae-af521ccb6b5a" />
