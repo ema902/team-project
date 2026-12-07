@@ -1,23 +1,5 @@
 # Team Project
-
-Please keep this up-to-date with information about your project throughout the term.
-
-The readme should include information such as:
-- a summary of what your application is all about
-    - A study app that tracks assignments todo tasks. Our app provides a calming relaxing environment for studying by having study sessions and breaks. 
-- a list of the user stories, along with who is responsible for each one
-- information about the API(s) that your project uses
-    - Inspirational Quotes: https://api-ninjas.com/api/quotes#v2-quotes 
-  - RANDOM.ORG: random number generation https://api.random.org/dashboard
-  - CountdownShare: countdown timer https://countdownshare.com/api/v1
-  - Figma: Images https://developers.figma.com/docs/rest-api/
-- screenshots or animations demonstrating current functionality
-
-By keeping this README up-to-date,
-your team will find it easier to prepare for the final presentation
-at the end of the term.
-
-# Project Name
+# Paw-modoro
 ## Team Information
 ### Team Members
 - Ava
@@ -26,10 +8,12 @@ at the end of the term.
 - Miray
 - Sophia
 ---
+## Domain
+Education & Productivity
 ## Project Description
-### Domain
-[Project description]
--
+A desktop study application designed to help students manage their time and make the most of their study sessions. The app combines a customizable pomodoro timer with features for both phases of a study session: a flashcard generator and reviewer during focus periods, and a mini-game to help students recharge during their breaks. By combining all of these features in one place, the app aims to make it easier to maintain a consistent and balanced study routine without the distraction of switching between different apps.
+
+---
 
 ## User Stories (For each group member):
 
@@ -49,13 +33,15 @@ As a student, I want to switch between different screens in the app so that I ca
 As a student, I want to generate flashcards in a timely manner so that I could study for my classes 
 
 ### User Story 6 - Ava:
-As a student, I want to start a break timer so that I can take periodic breaks after studying. 
-As a student playing the break game, I want to receive feedback on my submitted code so that I figure out the secret code. 
+As a student playing the break game, I want to receive feedback on my submitted guess so that I change my next guess to win the game.
 
 ### User Story 7 - Miray:
 As a student, I want to play a game during my break so that I can wind down and relax after my study session. 
 
-### User Story 8 - Sophia:
+### User Story 7 - Miray:
+As a student, I want to receive inspirational quotes after each game session to get my head together.  
+
+### User Story 9 - Sophia:
 As a student, I want to review my flashcards so I can remember the material. 
 
 ## Use Cases
@@ -178,30 +164,31 @@ Name: Evaluate Guess and Generate Feedback
 
 Primary Actor: Student
 
-Preconditions: Student is playing CandleGame, Break Timer is still ongoing
+Preconditions: Student is playing the game.
 
 Trigger: The student enters a guess and clicks the submit button.
 
-Success Outcome: The student's guess is checked with secret code, candle feedback is generated for each guessed digit, game condition and guess are updated, and the candle feedback is displayed to student.
+Success Outcome: The student's guess is checked with secret code, candle feedback is generated for each guessed digit, game condition, past guesses and attempts remaining are updated, and the candle flame feedback is displayed to student.
 
 Main Success Scenario:
-1. Student enters 5 digit guessed code in game and displayed in real time
-2. Student submits the code via Submit button. (Invalid inputs are ignored and not written)
+1. Student enters 5 digit guessed code in game that is displayed in real time
+2. Student submits the code via Submit button. (Invalid inputs are ignored and not written. Eg. Non-digit characters, 3 digit guesses.)
 3. The system receives the guessed code.
 4. The system compares the guessed code to secret code.
-5. The system then generates candle colour feedback based on the placement and correctness of each digit (Unlit: Digit not in secret code, Yellow: Digit is in secret code but in wrong place, Orange: Digit is in secret code and in the right place)
+5. The system then generates candle colour feedback based on the placement and correctness of each digit (Unlit: Digit not in secret code, Red: Digit is in secret code but in wrong place, Orange: Digit is in secret code and in the right place.)
 6. The system records the guess and feedback.
 7. The system checks game conditions (Win, Loss, Ongoing) and updates it.
-8. The system uses feedback to display the candle colours, remaining attempts, and status to the student.
+8. The system uses feedback to display the candle colours, past guesses, remaining attempts, and game status to the student.
 
 Extensions: Student guesses the secret code correctly
 1. The system updates the game condition to WON 
 2. The system displays a winning message and displays candle colours to the student.
-3. The student can quit the game and return to break screen.
+3. The student can quit the game and return to home view to reset their results. 
 
-Student's guess is invalid 
-1. The system detects that the guess has invalid characters.
-2. The submit button is disabled until a valid guess is detected.
+Student does not guess the secret code in 10 attempts 
+1. The system updates the game condition to LOSS.
+2. The system displays a game over message and displays the candle colours to the student.
+3. The student can quit the game and return to the home view to reset their results.  
    
 ### Use Case 7
 Name: Start the Candle Game 
@@ -249,14 +236,16 @@ Main Success Scenario:
 | Grace | Use Case 1-4 |
 | Ema | Use Case 5 |
 | Ava | Use Case 6 |
-| Miray | Use Case 7|
-| Sophia | Use Case 8|
+| Miray | Use Case 7-8|
+| Sophia | Use Case 9|
 
 ## Entities
 ### Entity 1 - Session
 <img width="589" height="503" alt="Screenshot 2026-11-28 at 1 28 29 PM" src="https://github.com/user-attachments/assets/e21287b3-3135-4f5d-af8f-ad1d90101652" />
 
-### Entity 2
+### Entity 2 - CandleGame, Entity 3 - Guess, Entity 4 - CandleGameSession + Enums for Candle Game 
+<img width="1257" height="486" alt="image" src="https://github.com/user-attachments/assets/2bf97fc8-c2eb-47f3-8d0c-d86ac750fea3" />
+
 (Add additional entities as needed.)
 ---
 ## API Usage
@@ -266,11 +255,40 @@ Main Success Scenario:
 ---
 ## Design Diagrams
 ### UML Class Diagram
+Start Timer UML
+<img width="2796" height="1447" alt="start timer uml" src="https://github.com/user-attachments/assets/ccbad553-1e44-4db7-95ca-00d6755fca19" />
+
+Cancel Timer UML
+<img width="2574" height="1398" alt="cancel timer uml" src="https://github.com/user-attachments/assets/47d752a9-d9f0-4467-9ce1-2de799e1570e" />
+
+Adjust Timer Settings UML
+<img width="1679" height="1277" alt="timer settings uml" src="https://github.com/user-attachments/assets/a562a67c-a3cc-4fee-b2bd-03cc7bb8494b" />
+
+Navigate Application Views UML
+<img width="2118" height="1310" alt="menu bar uml" src="https://github.com/user-attachments/assets/7d0c0ce4-1443-4595-9714-aefb2c38ccab" />
+
+Evaluate Guess UML 
+<img width="2732" height="2048" alt="image" src="https://github.com/user-attachments/assets/e5e094ba-4f3b-4be5-8c5a-c11065a334c6" />
+
+
 ### Sequence Diagrams
+Start Timer Sequence Diagram
+<img width="1643" height="1035" alt="start timer sequence diagram" src="https://github.com/user-attachments/assets/5bf4f6cd-d1c1-48a3-be5c-3b609a8876d0" />
+
+Cancel Timer Sequence Diagram
+<img width="1655" height="540" alt="cancel timer sequence" src="https://github.com/user-attachments/assets/b6318ddd-e003-4919-93f7-3c8c4899d297" />
+
+Adjust Timer Settings Sequence Diagram
+<img width="1186" height="436" alt="open settings sequence" src="https://github.com/user-attachments/assets/aef9c03f-6d75-489c-9dec-02dcdebab048" />
+
+Navigate Application Views Sequence Diagram
+<img width="1319" height="452" alt="menu bar sequence" src="https://github.com/user-attachments/assets/58fdd53e-6fd7-4ce4-822f-67751f5113bf" />
+
+Evaluate Guess Sequence Diagram
+<img width="1165" height="627" alt="SequenceDiagram" src="https://github.com/user-attachments/assets/852c3389-cc63-49d2-aad2-45117c6c3e83" />
+
 ---
 ## How to Run
 1. Open the Main.java file.
 2. Run the program and follow the on-screen instructions.
----
-## Notes
-[Any additional project information.]
+

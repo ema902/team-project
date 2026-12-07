@@ -5,6 +5,7 @@ import entities.Game.CandleGameSession;
 import entities.TimerSessionFactory;
 import interface_adapters.InspirationalQuote.InspirationalQuoteController;
 import interface_adapters.InspirationalQuote.InspirationalQuotePresenter;
+import interface_adapters.InspirationalQuote.InspirationalQuoteViewModel;
 import interface_adapters.ViewManagerModel;
 import interface_adapters.cancel_timer.CancelTimerController;
 import interface_adapters.cancel_timer.CancelTimerPresenter;
@@ -15,9 +16,9 @@ import interface_adapters.candle_game.EvaluateGuessPresenter;
 import interface_adapters.flashcard_generator.FlashcardGeneratorController;
 import interface_adapters.flashcard_generator.FlashcardGeneratorPresenter;
 import interface_adapters.flashcard_generator.FlashcardGeneratorViewModel;
-import interface_adapters.flashcard_studying.FlashcardStudyingViewModel;
 import interface_adapters.flashcard_studying.FlashcardStudyingController;
 import interface_adapters.flashcard_studying.FlashcardStudyingPresenter;
+import interface_adapters.flashcard_studying.FlashcardStudyingViewModel;
 import interface_adapters.home.HomeViewModel;
 import interface_adapters.menu_bar.NavigationBarViewModel;
 import interface_adapters.menu_bar.SwitchViewController;
@@ -26,28 +27,27 @@ import interface_adapters.open_settings.OpenSettingsController;
 import interface_adapters.open_settings.OpenSettingsPresenter;
 import interface_adapters.start_timer.StartTimerController;
 import interface_adapters.start_timer.StartTimerPresenter;
+import interface_adapters.update_timer_settings.TimerSettingsViewModel;
 import interface_adapters.update_timer_settings.UpdateTimerSettingsController;
 import interface_adapters.update_timer_settings.UpdateTimerSettingsPresenter;
-import interface_adapters.update_timer_settings.TimerSettingsViewModel;
-import interface_adapters.InspirationalQuote.InspirationalQuoteViewModel;
-import use_case.candle_game.CandleGameInputBoundary;
-import use_case.candle_game.CandleGameOutputBoundary;
 import use_case.cancel_timer.CancelTimerInputBoundary;
 import use_case.cancel_timer.CancelTimerInteractor;
 import use_case.cancel_timer.CancelTimerOutputBoundary;
+import use_case.candle_game.CandleGameInputBoundary;
+import use_case.candle_game.CandleGameInteractor;
+import use_case.candle_game.CandleGameOutputBoundary;
 import use_case.flashcard_generator.FlashcardGeneratorInputBoundary;
 import use_case.flashcard_generator.FlashcardGeneratorInteractor;
 import use_case.flashcard_generator.FlashcardGeneratorOutputBoundary;
 import use_case.flashcard_studying.FlashcardStudyingInputBoundary;
 import use_case.flashcard_studying.FlashcardStudyingInteractor;
 import use_case.flashcard_studying.FlashcardStudyingOutputBoundary;
-import use_case.candle_game.CandleGameInteractor;
 import use_case.inspirational_quote.InspirationalQuoteInputBoundary;
 import use_case.inspirational_quote.InspirationalQuoteInteractor;
 import use_case.inspirational_quote.InspirationalQuoteOutputBoundary;
-import use_case.use_case_EvaluateGuess.EvaluateGuessInputBoundary;
-import use_case.use_case_EvaluateGuess.EvaluateGuessOutputBoundary;
-import use_case.use_case_EvaluateGuess.EvaluateGuessInteractor;
+import use_case.evaluate_guess.EvaluateGuessInputBoundary;
+import use_case.evaluate_guess.EvaluateGuessInteractor;
+import use_case.evaluate_guess.EvaluateGuessOutputBoundary;
 import use_case.menu_bar.SwitchViewInputBoundary;
 import use_case.menu_bar.SwitchViewInteractor;
 import use_case.menu_bar.SwitchViewOutputBoundary;
@@ -77,7 +77,7 @@ public class AppBuilder {
     ViewManager viewManager = new ViewManager(cardPanel, cardLayout, viewManagerModel);
 
 
-    InMemoryTimerDataAccess timerDataAccess = new InMemoryTimerDataAccess(sessionFactory);
+    final InMemoryTimerDataAccess timerDataAccess = new InMemoryTimerDataAccess(sessionFactory);
 
     private TimerSettingsView timerSettingsView;
     private TimerSettingsViewModel timerSettingsViewModel;
@@ -146,20 +146,19 @@ public class AppBuilder {
         candleGameViewModel = new CandleGameViewModel();
         inspirationalQuoteViewModel = new InspirationalQuoteViewModel();
         candleGameView = new CandleGameView(candleGameViewModel, homeViewModel, inspirationalQuoteViewModel);
-        cardPanel.add(candleGameView, ViewNames.GAME);
+        cardPanel.add(candleGameView.getMainPanel(), ViewNames.GAME);
         return this;
     }
 
     /**
      * Adds flashcard studying use case to AppBuilder
-     * @return
      */
     public AppBuilder addFSUseCase(){
         // Initialize presenter and DAO
         final FlashcardStudyingOutputBoundary presenter = new FlashcardStudyingPresenter(
                 flashcardStudyingViewModel);
 
-        FlashcardDataAccessInterface DAO = new FlashcardDAO();
+        FlashcardDataAccessInterface DAO = new FlashcardDao();
 
         // Initialize Interactor
         final FlashcardStudyingInputBoundary interactor = new FlashcardStudyingInteractor(presenter, DAO);
@@ -262,7 +261,6 @@ public class AppBuilder {
 
     /**
      * Adds flashcard generator use case to AppBuilder
-     * @return
      */
     public AppBuilder addFlashcardGeneratorUseCase(){
         // Initialize presenter and DAO
@@ -271,7 +269,7 @@ public class AppBuilder {
                 ,viewManagerModel, navigationBarViewModel,
                 flashcardStudyingViewModel);
 
-        FlashcardDataAccessInterface DAO = new FlashcardDAO();
+        FlashcardDataAccessInterface DAO = new FlashcardDao();
 
         // Initialize Interactor
         final FlashcardGeneratorInputBoundary interactor = new FlashcardGeneratorInteractor(DAO, presenter);
@@ -339,22 +337,15 @@ public class AppBuilder {
         application.setSize(new Dimension(800, 600));
         application.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
-        application.setLayout(new BorderLayout());
-        application.add(navigationBarPanel, BorderLayout.NORTH);
-        application.add(cardPanel, BorderLayout.CENTER);
+    application.setLayout(new BorderLayout());
+    application.add(navigationBarPanel, BorderLayout.NORTH);
+    application.add(cardPanel, BorderLayout.CENTER);
 
-        navigationBarViewModel.getState().setCurrentViewName(ViewNames.HOME);
-        navigationBarViewModel.notifyStateChanged();
+    navigationBarViewModel.getState().setCurrentViewName(ViewNames.HOME);
+    navigationBarViewModel.notifyStateChanged();
 
-        viewManagerModel.setState(ViewNames.HOME);
-        viewManagerModel.notifyViewChanged();
-
-        // TODO: REMOVE LATER
-        JFrame testFrame = new JFrame("Timer Sync Test");
-        testFrame.setSize(400, 200);
-        testFrame.add(new TimerDisplayPanel(homeViewModel));
-        testFrame.setLocation(100, 100);
-        testFrame.setVisible(true);
+    viewManagerModel.setState(ViewNames.HOME);
+    viewManagerModel.notifyViewChanged();
 
         return application;
     }

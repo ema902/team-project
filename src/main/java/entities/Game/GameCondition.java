@@ -1,5 +1,8 @@
 package entities.Game;
 
+/**
+ * Names of Game Conditions.
+ */
 public enum GameCondition {
     WON,
     LOSS,

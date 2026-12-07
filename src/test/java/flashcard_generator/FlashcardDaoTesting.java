@@ -1,6 +1,6 @@
 package flashcard_generator;
 
-import data_access.FlashcardDAO;
+import data_access.FlashcardDao;
 import entities.Card;
 import entities.Deck;
 import org.junit.jupiter.api.Test;
@@ -10,14 +10,14 @@ import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SuppressWarnings("ALL")
-public class FlashcardDAOTesting {
+public class FlashcardDaoTesting {
 
   /**
    * Tests if saving a Deck with multiple cards saves properly
    */
   @Test
   void saveDeckTest() {
-    FlashcardDAO dao = new FlashcardDAO();
+    FlashcardDao dao = new FlashcardDao();
 
     ArrayList<Card> cards = new ArrayList<>();
     cards.add(new Card("What course are you taking?", "CSC207"));
@@ -48,7 +48,7 @@ public class FlashcardDAOTesting {
    */
   @Test
   void saveMultipleDecksTest() {
-    FlashcardDAO dao = new FlashcardDAO();
+    FlashcardDao dao = new FlashcardDao();
 
     ArrayList<Card> cards = new ArrayList<>();
     cards.add(new Card("What course are you taking?", "CSC207"));
@@ -99,7 +99,7 @@ public class FlashcardDAOTesting {
    */
   @Test
   void saveEmptyDeckTest() {
-    FlashcardDAO dao = new FlashcardDAO();
+    FlashcardDao dao = new FlashcardDao();
 
     ArrayList<Card> cards = new ArrayList<>();
 
@@ -122,7 +122,7 @@ public class FlashcardDAOTesting {
   @Test
   void failureLoadDeckTest() {
 
-    FlashcardDAO dao = new FlashcardDAO();
+    FlashcardDao dao = new FlashcardDao();
 
     IllegalStateException exception = assertThrows(IllegalStateException.class,
         () -> dao.loadDeck("Nonexistent Deck"));
