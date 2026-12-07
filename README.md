@@ -1,4 +1,4 @@
-<img width="1236" height="424" alt="Screenshot 2026-12-07 at 2 38 46 PM" src="https://github.com/user-attachments/assets/8a106b5d-7538-4a3e-a881-743e166be10c" />
+
 # Team Project
 # Paw-modoro
 ## Team Information
