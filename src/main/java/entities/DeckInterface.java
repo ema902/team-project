@@ -1,14 +1,23 @@
 package entities;
 
 /**
- * An interface representing a flashcard deck. Notably, its required method returns a card from the deck.
+ * An interface representing a flashcard deck.
+ * Notably, its required method returns a card from the deck.
  */
 public interface DeckInterface {
+  /**
+   * Returns a card from the deck.
+   */
+  Card getCard();
+  /**
+   * Returns the current card.
+   */
 
-    Card getCard();
+  Card getCurrentCard();
+  /**
+   * Removes the current card from the deck.
+   */
 
-    Card getCurrentCard();
-
-    void removeCurrentCard();
+  void removeCurrentCard();
 
 }
