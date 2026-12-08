@@ -10,50 +10,55 @@ import use_case.SecretCodeGenerator.SecretCodeGenerator;
  */
 
 public class CandleGameInteractor implements CandleGameInputBoundary {
-    private final CandleGameSession candleGameSession;
-//    private CandleGame game;
-    private final SecretCodeGenerator secretCodeGenerator;
-    private final CandleGameOutputBoundary presenter;
+  private final CandleGameSession candleGameSession;
+  //    private CandleGame game;
+  private final SecretCodeGenerator secretCodeGenerator;
+  private final CandleGameOutputBoundary presenter;
 
-    public CandleGameInteractor(CandleGameSession candleGameSession, SecretCodeGenerator secretCodeGenerator,
-                                CandleGameOutputBoundary presenter) {
-        this.candleGameSession = candleGameSession;
-        this.secretCodeGenerator = secretCodeGenerator;
-        this.presenter = presenter;
-    }
+  /**
+   * Constructor for the Candle Game use case.
+   */
+  public CandleGameInteractor(CandleGameSession candleGameSession,
+                              SecretCodeGenerator secretCodeGenerator,
+                              CandleGameOutputBoundary presenter) {
+    this.candleGameSession = candleGameSession;
+    this.secretCodeGenerator = secretCodeGenerator;
+    this.presenter = presenter;
+  }
 
-    @Override
-    public void initGame() {
-        String secretCode =  secretCodeGenerator.generate();
-        CandleGame game = new CandleGame(secretCode, 10);
-        candleGameSession.setGame(game);
+  @Override
+  public void initGame() {
+    String secretCode = secretCodeGenerator.generate();
+    CandleGame game = new CandleGame(secretCode, 10);
+    candleGameSession.setGame(game);
 
-        CandleGameOutputData outputData = new CandleGameOutputData(
-                game.getMaxTries(),
-                game.getGameCondition(),
-                game.getAttemptedTries());
+    CandleGameOutputData outputData = new CandleGameOutputData(
+        game.getMaxTries(),
+        game.getGameCondition(),
+        game.getAttemptedTries());
 
-        presenter.prepareGameView(outputData );
-    }
+    presenter.prepareGameView(outputData);
+  }
 
-    @Override
-    public void quitGame() {
-        CandleGame game = candleGameSession.getGame();
-        game.setGameCondition(GameCondition.QUIT);
-        presenter.prepareBreakView(); // when user press quit button they will be directed to the focus page
-    }
+  @Override
+  public void quitGame() {
+    CandleGame game = candleGameSession.getGame();
+    game.setGameCondition(GameCondition.QUIT);
+    presenter.prepareBreakView();
+    // when user press quit button they will be directed to the focus page
+  }
 
-    @Override
-    public void showInstructions() {
-        presenter.prepareInstructionsView(); // show instructions
+  @Override
+  public void showInstructions() {
+    presenter.prepareInstructionsView(); // show instructions
 
-    }
+  }
 
-    @Override
-    public void timerExpired(){
-        CandleGame game = candleGameSession.getGame();
-        game.setGameCondition(GameCondition.TIME_ENDED);
-        presenter.prepareFocusView(); // get back to the main page and reset the game
-    }
+  @Override
+  public void timerExpired() {
+    CandleGame game = candleGameSession.getGame();
+    game.setGameCondition(GameCondition.TIME_ENDED);
+    presenter.prepareFocusView(); // get back to the main page and reset the game
+  }
 
 }

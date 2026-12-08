@@ -357,7 +357,7 @@ public class CandleGameView
 
     inspirationalQuote.setVisible(false);
     mainPanel.add(inspirationalQuote);
-   // mainPanel.setComponentZOrder(inspirationalQuote, 0);
+    // mainPanel.setComponentZOrder(inspirationalQuote, 0);
     // mainPanel.setComponentZOrder(backGround, mainPanel.getComponentCount() - 1);
 
     inspQuoteAuthor = new JLabel("", JLabel.CENTER);
@@ -443,6 +443,7 @@ public class CandleGameView
       }
     }
   }
+
   /**
    * Resets the Candle Game.
    */
@@ -616,41 +617,42 @@ public class CandleGameView
 
   @Override
   public void inspirationalQuoteStateChanged() {
-      String quote = inspirationalQuoteViewModel.getQuote();
-      String author = inspirationalQuoteViewModel.getAuthor();
+    String quote = inspirationalQuoteViewModel.getQuote();
+    String author = inspirationalQuoteViewModel.getAuthor();
 
-      if(quote == null || quote.isEmpty()) {
-        inspirationalQuote.setVisible(false);
-        inspQuoteAuthor.setVisible(false);
-        return;
-
-      }
-
-      //cleaning
-      String formattedQuote =
-          quote.replace("\u2018", "'")
-              .replace("\u2019", "'")
-              .replaceAll("\\s+", " ").trim();
-      // u2018 left curl u2019 right curl apostrophe
-
-      int fontSize = 18;
-
-      if (quote.length() > 150){
-        fontSize = 15;
-      } if (quote.length() > 200){
-        fontSize = 13;
-      }
-      inspirationalQuote.setFont(FontManager.getWinkle(fontSize));
-
-      // so that any whitespace character will be replaced by " "
-      inspirationalQuote.setText(formattedQuote);
-      inspQuoteAuthor.setText("- " + author);
-
-      inspirationalQuote.setVisible(true);
-      inspQuoteAuthor.setVisible(true);
-
+    if (quote == null || quote.isEmpty()) {
+      inspirationalQuote.setVisible(false);
+      inspQuoteAuthor.setVisible(false);
+      return;
 
     }
+
+    //cleaning
+    String formattedQuote =
+        quote.replace("\u2018", "'")
+            .replace("\u2019", "'")
+            .replaceAll("\\s+", " ").trim();
+    // u2018 left curl u2019 right curl apostrophe
+
+    int fontSize = 18;
+
+    if (quote.length() > 150) {
+      fontSize = 15;
+    }
+    if (quote.length() > 200) {
+      fontSize = 13;
+    }
+    inspirationalQuote.setFont(FontManager.getWinkle(fontSize));
+
+    // so that any whitespace character will be replaced by " "
+    inspirationalQuote.setText(formattedQuote);
+    inspQuoteAuthor.setText("- " + author);
+
+    inspirationalQuote.setVisible(true);
+    inspQuoteAuthor.setVisible(true);
+
+
+  }
 
   /**
    * Updates the images of the flames for each candle.
@@ -672,7 +674,7 @@ public class CandleGameView
   /**
    * Prints the past guesses with corresponding color of candle flame.
    *
-   * @param guesses the nested list containing the digit for each guess.
+   * @param guesses  the nested list containing the digit for each guess.
    * @param feedback the nested list containing the candle type of each digit in the guess.
    */
   private void printPastGuesses(final List<List<String>> guesses,

@@ -80,6 +80,7 @@ public class CandleGameViewModel {
   public String getGameCondition() {
     return gameCondition;
   }
+
   /**
    * Sets the game's condition.
    *

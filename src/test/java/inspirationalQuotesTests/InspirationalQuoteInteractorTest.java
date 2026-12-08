@@ -1,9 +1,8 @@
 package inspirationalQuotesTests;
 
-import data_access.InspirationalQuoteDataAcessInterface;
+import data_access.InspirationalQuoteDataAccessInterface;
 import entities.InspirationalQuote;
 import org.junit.jupiter.api.Test;
-import use_case.candle_game.*;
 import use_case.inspirational_quote.InspirationalQuoteInteractor;
 import use_case.inspirational_quote.InspirationalQuoteOutputBoundary;
 import use_case.inspirational_quote.InspirationalQuoteOutputData;
@@ -21,8 +20,8 @@ public class InspirationalQuoteInteractorTest {
 
     @Test
     void successTest() {
-    InspirationalQuoteDataAcessInterface quoteData =
-            new InspirationalQuoteDataAcessInterface(){
+    InspirationalQuoteDataAccessInterface quoteData =
+            new InspirationalQuoteDataAccessInterface(){
         //Artifical Data Access -> fix quote
         @Override
         public InspirationalQuote getRandomQuote(){
@@ -53,8 +52,8 @@ public class InspirationalQuoteInteractorTest {
     }
     @Test
     void failTest() {
-        InspirationalQuoteDataAcessInterface quoteData =
-                new InspirationalQuoteDataAcessInterface(){
+        InspirationalQuoteDataAccessInterface quoteData =
+                new InspirationalQuoteDataAccessInterface(){
                     //Artifical Data Access -> fix quote
                     @Override
                     public InspirationalQuote getRandomQuote(){
