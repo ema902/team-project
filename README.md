@@ -335,6 +335,12 @@ Navigate Application Views Sequence Diagram
 Evaluate Guess Sequence Diagram
 <img width="1165" height="627" alt="SequenceDiagram" src="https://github.com/user-attachments/assets/852c3389-cc63-49d2-aad2-45117c6c3e83" />
 
+Candle Game Sequence Diagram 
+<img width="1759" height="1131" alt="candlegamesequencediagram" src="https://github.com/user-attachments/assets/9716dabb-ca18-47c5-843a-eb5735ea9af3" />
+
+Inspirational Quote Sequence Diagram
+<img width="1418" height="723" alt="InspirationalQuoteStateDiagram" src="https://github.com/user-attachments/assets/98785868-aaa2-4b2f-b2ce-73f0cdb1a241" />
+
 Flashcard Generator Sequence Diagram:
 <img width="3632" height="1057" alt="IMG_5988" src="https://github.com/user-attachments/assets/21109519-340a-43bf-9dc4-3ed555602b1f" />
 
