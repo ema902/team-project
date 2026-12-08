@@ -60,6 +60,7 @@ public class CandleGamePresenter implements CandleGameOutputBoundary {
     navigationBarViewModel.notifyStateChanged();
     viewManagerModel.setState(ViewNames.HOME); // take user to the home page
     viewManagerModel.notifyViewChanged(); // let view model know
+    System.out.println("presenter: prepareFocusView");
 
   }
 
