@@ -48,6 +48,9 @@ public class CandleGameController {
    */
   public void timerExpired() {
     candleGameInputBoundary.timerExpired();
+    System.out.println("controller: timerExpired");
+
   }
 
 }
+

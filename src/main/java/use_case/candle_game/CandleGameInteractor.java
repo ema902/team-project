@@ -59,6 +59,7 @@ public class CandleGameInteractor implements CandleGameInputBoundary {
     CandleGame game = candleGameSession.getGame();
     game.setGameCondition(GameCondition.TIME_ENDED);
     presenter.prepareFocusView(); // get back to the main page and reset the game
+    System.out.println("interactor: timerExpired, game = " + candleGameSession.getGame());
   }
 
 }

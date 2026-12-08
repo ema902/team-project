@@ -8,6 +8,7 @@ import interface_adapters.candle_game.CandleGameViewModel;
 import interface_adapters.candle_game.CandleGameViewModelListener;
 import interface_adapters.candle_game.EvaluateGuessController;
 import interface_adapters.home.HomeViewModel;
+import interface_adapters.home.HomeViewModelListener;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.event.ActionEvent;
@@ -255,7 +256,7 @@ public class CandleGameView
     // Quit Button
     quitButton = new JButton("QUIT");
     quitButton.setBounds(QUIT_X, QUIT_Y, QUIT_WIDTH, QUIT_HEIGHT);
-    quitButton.setFont(FontManager.getWinkle(QUIT_FONT_SIZE));
+    quitButton.setFont(FontManager.getWinkle(24));
     quitButton.setBackground(Color.decode("#362514"));
     quitButton.setForeground(Color.WHITE);
     quitButton.addActionListener(this);
@@ -267,7 +268,7 @@ public class CandleGameView
     instructionsButton = new JButton("?");
     instructionsButton.setBounds(INSTRUCTIONS_X, INSTRUCTIONS_Y,
         INSTRUCTIONS_WIDTH, INSTRUCTIONS_HEIGHT);
-    instructionsButton.setFont(FontManager.getWinkle(INSTRUCTIONS_FONT_SIZE));
+    instructionsButton.setFont(FontManager.getWinkle(12));
     instructionsButton.setBackground(Color.decode("#362514"));
     instructionsButton.setForeground(Color.WHITE);
     instructionsButton.addActionListener(this);
@@ -278,7 +279,7 @@ public class CandleGameView
     // Submit Button
     submitButton = new JButton("SUBMIT");
     submitButton.setBounds(SUBMIT_X, SUBMIT_Y, SUBMIT_WIDTH, SUBMIT_HEIGHT);
-    submitButton.setFont(FontManager.getWinkle(SUBMIT_FONT_SIZE));
+    submitButton.setFont(FontManager.getWinkle(24));
     submitButton.setBackground(Color.decode("#362514"));
     submitButton.setForeground(Color.WHITE);
     submitButton.addActionListener(this);
@@ -353,7 +354,8 @@ public class CandleGameView
     SimpleAttributeSet center = new SimpleAttributeSet(); // new stying parameters object
     StyleConstants.setAlignment(center, StyleConstants.ALIGN_CENTER);
     doc.setParagraphAttributes(0, doc.getLength(), center, false);
-    // 0 is where the styling begins, and "doc.getLength()" where it ends. "false" is not to overwrite anything
+    // 0 is where the styling begins, and "doc.getLength()" where it ends.
+    // "false" is not to overwrite anything
 
     inspirationalQuote.setVisible(false);
     mainPanel.add(inspirationalQuote);
@@ -415,6 +417,32 @@ public class CandleGameView
     mainPanel.add(message);
     mainPanel.setComponentZOrder(backGround, mainPanel.getComponentCount() - 1);
 
+    // quitting the game due to timer
+    homeViewModel.addListener(new HomeViewModelListener() {
+      private boolean wasRunning = false;
+      private String lastSessionType = "focus";
+
+      @Override
+      public void stateChanged() {
+        final boolean timeContinue = homeViewModel.getState().isTimerRunning();
+        final boolean breakEnded = wasRunning && !timeContinue
+            && "break".equals(lastSessionType);
+
+        if (breakEnded && candleGameController != null
+            && mainPanel.isShowing()) {
+          SwingUtilities.invokeLater(new Runnable() {
+            @Override
+            public void run() {
+              candleGameController.timerExpired();
+            }
+          });
+        }
+        if (timeContinue) {
+          lastSessionType = homeViewModel.getState().getSessionType();
+        }
+        wasRunning = timeContinue;
+      }
+    });
   }
 
   @Override
@@ -462,7 +490,7 @@ public class CandleGameView
 
     }
 
-    //clearing the API so we can request it from the start next time
+    // clearing the API so we can request it from the start next time
     inspirationalQuote.setText("");
     inspQuoteAuthor.setText("");
     inspirationalQuote.setVisible(false);
@@ -627,7 +655,7 @@ public class CandleGameView
 
     }
 
-    //cleaning
+    // cleaning
     String formattedQuote =
         quote.replace("\u2018", "'")
             .replace("\u2019", "'")
