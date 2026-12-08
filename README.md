@@ -338,6 +338,10 @@ Evaluate Guess Sequence Diagram
 Flashcard Generator Sequence Diagram:
 <img width="3632" height="1057" alt="IMG_5988" src="https://github.com/user-attachments/assets/21109519-340a-43bf-9dc4-3ed555602b1f" />
 
+Flashcard Studying Sequence Diagram:
+<img width="3185" height="1383" alt="Untitled" src="https://github.com/user-attachments/assets/d2ae7e6d-1c79-4556-a278-d49f17f6db38" />
+
+
 
 ---
 ## How to Run
