@@ -274,7 +274,9 @@ Main Success Scenario:
 ### Entity 2 - CandleGame, Entity 3 - Guess, Entity 4 - CandleGameSession + Enums for Candle Game 
 <img width="1257" height="486" alt="image" src="https://github.com/user-attachments/assets/2bf97fc8-c2eb-47f3-8d0c-d86ac750fea3" />
 
-(Add additional entities as needed.)
+### Entity 5 - Deck, Entity 6 ProxyDeck, Entity 7 - DeckInterface
+<img width="346" height="592" alt="image" src="https://github.com/user-attachments/assets/ff8e1f39-7cb6-4538-b3e9-3f2c727a0274" />
+
 ---
 ## API Usage
 **API Name:**
@@ -310,6 +312,10 @@ Inspirational Quotes UML
 
 Flashcard Generator UML
 <img width="2972" height="1467" alt="UMLDiagram_proj" src="https://github.com/user-attachments/assets/feb9abb4-81ed-446d-baae-af521ccb6b5a" />
+
+Flashcard Studying UML
+<img width="2253" height="961" alt="image" src="https://github.com/user-attachments/assets/871c70bc-3541-4ab0-8748-904c26e99601" />
+
 
 
 
